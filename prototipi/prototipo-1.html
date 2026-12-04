@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lavagna strumenti matematici</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lavagna di classe, giocosa ma ordinata; parla al prof come un collega
+IDEA: il quaderno digitale del prof, con la barra delle penne sostituita da strumenti di ragionamento
+PICTURE: la lavagna stessa, con l'esercizio scritto a mano, grande, che reagisce agli strumenti
+COLOUR and TYPE: barra blu inchiostro, foglio bianco, evidenziatore giallo, accento rosso pennarello; Caveat per la scrittura, Nunito per l'interfaccia
+LAYOUT: barra strumenti in alto, pagine a sinistra, lavagna al centro, sequenza azioni a destra; sotto, flusso, ipotesi e spunti */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0f141d);--paper:light-dark(#ffffff,#192131);--ink:light-dark(#14213a,#e8edf6);--mut:light-dark(#5b6880,#9aa7bd);--bar:#1f3a68;--bar2:#2d4f88;--hl:light-dark(#ffe14d,#d9b400);--acc:#ef4a2b;--ok:light-dark(#1d7a4a,#5fd39a);--bad:light-dark(#c2361c,#ff8a70);--soft:light-dark(#9a6a00,#f0c04a);--line:light-dark(#dfe4ee,#2c3548)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.ribbon{background:var(--bar);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(2vw,12px)}
+.brand{font:700 26px/1 Caveat,cursive;margin-right:6px}
+.brand small{display:block;font:600 13px Nunito;opacity:.75}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tool{width:86px;height:76px;border-radius:14px;background:var(--bar2);border:0;display:grid;place-items:center;align-content:center;gap:2px;touch-action:none;cursor:grab;color:#fff;user-select:none}
+.tool b{font:700 30px/1 Caveat,cursive}.tool small{font-size:13px;opacity:.9}
+.tool[aria-pressed=true]{background:var(--acc)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+.btn{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid #ffffff40;background:transparent;color:#fff;cursor:pointer;font-weight:700}
+.btn:disabled{opacity:.4;cursor:default}
+.chalk{display:flex;gap:5px;align-items:center;font-size:13px;padding-left:6px}
+.chalk i{width:10px;height:30px;border-radius:4px;background:#fff;display:block}
+.chalk i.used{background:#ffffff30}
+.wrap{-webkit-user-select:none;user-select:none;display:grid;grid-template-columns:190px minmax(0,1fr) 290px;min-height:620px}
+.pages{background:var(--paper);border-right:1px solid var(--line);padding:14px 10px}
+.pages h3,.log h3{font-size:13px;color:var(--mut);margin:4px 6px 10px;font-weight:800}
+.pages button{display:block;width:100%;text-align:left;min-height:52px;padding:8px 10px;border:0;border-radius:10px;background:transparent;cursor:pointer;margin-bottom:4px}
+.pages button span{display:block;font-size:13px;color:var(--mut)}
+.pages button[aria-current=true]{background:color-mix(in srgb,var(--bar2) 16%,transparent);font-weight:800}
+.board{position:relative;overflow:hidden;background:var(--paper) radial-gradient(circle,var(--line) 1.2px,transparent 1.3px) 0 0/26px 26px;border-right:1px solid var(--line)}
+#ex{font:700 clamp(46px,7vw,92px)/1.15 Caveat,cursive;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:430px;padding:56px 16px 110px;user-select:none;-webkit-user-select:none}
+.from{font:600 17px Nunito;color:var(--mut);margin-bottom:10px;text-align:center}
+.line{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:.12em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;margin:0 .12em}
+.fr>.de{border-top:.05em solid currentColor;padding-top:.02em}
+.eq{margin-left:.2em;color:var(--mut)}
+.tok{display:inline-block;position:relative;padding:0 .1em;border-radius:.18em;transition:background .25s,box-shadow .25s;cursor:pointer}
+.tok.op{color:var(--bar2)}:root .tok.op{color:light-dark(#2d4f88,#8fb0ec)}
+.tok.box{color:var(--mut);outline:.04em dashed var(--mut);min-width:.9em;text-align:center}
+.tok.sug{background:color-mix(in srgb,var(--hl) 42%,transparent);box-shadow:0 0 .35em color-mix(in srgb,var(--hl) 70%,transparent)}
+.tok.hov{background:var(--hl);color:#14213a}
+.tok.sel{background:color-mix(in srgb,var(--acc) 20%,transparent)}
+.tok.circ::before{content:"";position:absolute;inset:-.08em -.16em;border:.045em solid var(--acc);border-radius:50%;transform:rotate(-8deg);pointer-events:none}
+.tok.circ[data-r]::after{content:attr(data-r);position:absolute;top:-.45em;right:-.45em;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font:800 15px/26px Nunito;text-align:center}
+sup{font-size:.6em;vertical-align:.9em}
+.status{position:absolute;left:16px;top:14px;right:16px;font-weight:700;font-size:16px}
+.status.done{color:var(--ok)}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:3}
+.ring{position:absolute}.ring rect{fill:none;stroke:var(--acc);stroke-width:4;stroke-dasharray:100;stroke-dashoffset:100;animation:fillr var(--t) linear forwards}
+@keyframes fillr{to{stroke-dashoffset:0}}
+.pop{position:absolute;z-index:6;width:min(380px,calc(100% - 16px));background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgb(0 0 0/.28);padding:16px;animation:popin .25s cubic-bezier(.3,1.5,.5,1)}
+@keyframes popin{from{transform:scale(.85);opacity:0}}
+.pop h4{margin:0;font-size:19px;line-height:1.25}
+.pop .tg{margin:4px 0 6px;color:var(--mut);font-size:14px}
+.opt{display:block;width:100%;min-height:52px;text-align:left;font-weight:700;font-size:17px;margin-top:8px;border-radius:12px;border:2px solid var(--line);background:transparent;padding:10px 14px;cursor:pointer}
+.opt:hover{border-color:var(--bar2)}
+.cx{margin-top:10px;min-height:44px;border:0;background:transparent;color:var(--mut);cursor:pointer;text-decoration:underline}
+.toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(600px,calc(100% - 24px));z-index:7;background:var(--paper);border:2px solid var(--line);border-left-width:8px;border-radius:12px;padding:12px 16px;box-shadow:0 10px 30px rgb(0 0 0/.18);font-weight:600}
+.toast.ok{border-left-color:var(--ok)}.toast.bad{border-left-color:var(--bad)}.toast.soft,.toast.hint{border-left-color:var(--soft)}
+.over{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:color-mix(in srgb,var(--paper) 90%,transparent);padding:20px;text-align:center}
+.over div{max-width:440px}.over h4{font-size:24px;margin:0 0 6px}
+.over button{min-height:48px;margin:8px 4px 0;padding:8px 16px;border-radius:12px;border:2px solid var(--bar2);background:var(--bar2);color:#fff;font-weight:800;cursor:pointer}
+.over button+button{background:transparent;color:var(--ink)}
+.log{background:var(--paper);padding:14px 12px;max-height:720px;overflow:auto}
+.sum{font-size:14px;color:var(--mut);margin:0 6px 10px}
+#log{list-style:none;margin:0;padding:0;counter-reset:n}
+#log li{counter-increment:n;border-left:4px solid var(--line);padding:6px 10px 8px 34px;margin-bottom:8px;position:relative;font-size:14px}
+#log li::before{content:counter(n);position:absolute;left:8px;top:6px;font-weight:800;color:var(--mut)}
+#log li.ok{border-color:var(--ok)}#log li.bad{border-color:var(--bad)}#log li.soft,#log li.hint{border-color:var(--soft)}
+#log b{display:block;font-size:15px}#log em{display:block;color:var(--mut);font-style:normal}
+.empty{color:var(--mut);font-size:14px;margin:0 6px}
+.ghost{position:fixed;z-index:30;pointer-events:none;background:var(--acc);color:#fff;border-radius:14px;padding:8px 16px;font:700 28px Caveat,cursive;transform:translate(-50%,-125%);box-shadow:0 10px 24px rgb(0 0 0/.3)}
+.fly,.bub,.chip,.drop{position:absolute;font:700 32px Caveat,cursive}
+.fly{color:var(--ok);animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.6);opacity:0}}
+.chip{color:var(--bar2);transform:translate(-50%,-50%);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s,color .3s}
+.chip.hit{color:var(--acc);font-size:46px}
+.melt{animation:melt 1s ease-in-out}
+@keyframes melt{25%{transform:skewX(14deg) scaleY(1.35) translateY(.08em);color:var(--bad);filter:blur(1.5px)}55%{transform:skewX(-12deg) scaleY(.6) translateY(.3em);color:var(--bad)}80%{transform:scaleY(1.1)}}
+.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-6px) rotate(-.4deg)}50%{transform:translateX(6px) rotate(.4deg)}80%{transform:translateX(-3px)}}
+.bub{color:var(--bad);animation:bub 1.5s ease-out forwards}
+@keyframes bub{to{transform:translate(var(--dx),-180px) rotate(var(--r)) scale(1.8);opacity:0}}
+.drop{top:-50px;color:var(--c);animation:drop var(--d) linear var(--w) forwards}
+@keyframes drop{to{transform:translateY(760px) rotate(var(--r))}}
+.notes{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1300px;margin:0 auto}
+.notes h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.notes>p{max-width:70ch;color:var(--mut);margin:0 0 24px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols h3{font-size:19px;margin:0 0 8px}
+.cols ol,.cols ul{padding-left:20px;margin:0}.cols li{margin-bottom:8px}
+.cols h4{font-size:15px;margin:14px 0 4px;color:var(--mut)}
+@media(max-width:1040px){.wrap{grid-template-columns:170px minmax(0,1fr)}.log{grid-column:1/-1;border-top:1px solid var(--line);max-height:none}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}.pages{display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.pages h3{display:none}.pages button{flex:none;width:auto;margin:0}.tool{width:66px;height:62px}.tool b{font-size:24px}.tool small{font-size:12px}.acts{margin-left:0}
+.pop{position:fixed!important;left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="ribbon">
+ <div class="brand">Lavagna di Tommaso<small>prototipo 1 · strumenti al posto delle penne</small></div>
+ <div class="tools" id="tools">
+  <button class="tool" data-t="mcm"><b>mcm</b><small>Minimo comune</small></button>
+  <button class="tool" data-t="calc"><b>=</b><small>Calcolatrice</small></button>
+  <button class="tool" data-t="cer"><b>◯</b><small>Cerchia</small></button>
+  <button class="tool" data-t="pot"><b>x²</b><small>Potenza</small></button>
+  <button class="tool" data-t="semp"><b>÷</b><small>Semplifica</small></button>
+ </div>
+ <div class="acts">
+  <button class="btn" id="undo">Indietro</button>
+  <button class="btn" id="reset">Ricomincia</button>
+  <button class="btn" id="hints" aria-pressed="true">Suggerimenti: sì</button>
+  <div class="chalk" id="chalk" title="Errori disponibili"></div>
+ </div>
+</header>
+<main class="wrap">
+ <nav class="pages"><h3>Pagine</h3>
+  <button data-c="fra" aria-current="true">Somma di frazioni<span>2/3 + 3/4</span></button>
+  <button data-c="esp">Espressione<span>10 − (7 − 3·4)² + 1·3</span></button>
+ </nav>
+ <section class="board" id="board">
+  <div class="status" id="status"></div>
+  <div id="ex"></div>
+  <div id="fx"></div>
+  <div class="pop" id="pop" hidden></div>
+  <div class="toast" id="toast" hidden></div>
+  <div class="over" id="over" hidden><div><h4>Gessetti finiti</h4><p>Fermiamoci un attimo e guardiamo la sequenza a destra: dove si è rotto il ragionamento?</p><button id="back">Torna all’ultimo passo giusto</button><button id="goon">Continua lo stesso</button></div></div>
+ </section>
+ <aside class="log"><h3>Sequenza delle azioni</h3><p class="sum" id="sum"></p><ol id="log"></ol></aside>
+</main>
+<section class="notes">
+ <h2>Come funziona, cosa ho ipotizzato, cosa resta da decidere</h2>
+ <p>Prova: trascina uno strumento dalla barra blu sopra un elemento dell’esercizio. Puoi anche toccare lo strumento e poi l’elemento. Esempio di frazioni con dati di prova.</p>
+ <div class="cols">
+  <div><h3>Il flusso, come l’ho capito</h3><ol>
+   <li>Scegli uno strumento: ognuno è un ragionamento (mcm, calcolare un’operazione, cerchiare, potenza, semplificare).</li>
+   <li>Mentre lo trascini, gli elementi su cui ha senso usarlo <em>adesso</em> si accendono di giallo.</li>
+   <li>Lo rilasci su un elemento: parte un anello rosso di 1,6 secondi.</li>
+   <li>Se nel frattempo tocchi altri elementi, si aggiungono e l’anello riparte.</li>
+   <li>Finito l’anello si apre un popup con le interazioni plausibili. Con più elementi, chiede quale comportamento seguire.</li>
+   <li>Scelta giusta: animazione e si avanza. Scelta sbagliata: animazione surreale, spiegazione, e perdi un gessetto.</li>
+   <li>Indietro e Ricomincia sempre disponibili. A destra resta la sequenza, con un giudizio su ogni passo.</li>
+  </ol></div>
+  <div><h3>Le ipotesi che ho fatto</h3><ul>
+   <li>Anello di 1,6 secondi.</li>
+   <li>Si accendono solo le mosse giuste in quel momento, non tutto ciò che è compatibile. L’interruttore Suggerimenti le spegne.</li>
+   <li>3 gessetti per esercizio. A zero non c’è “hai perso”: si propone di tornare all’ultimo passo giusto.</li>
+   <li>Nelle espressioni l’errore viene applicato e vedi dove porta (come “Smonta l’errore” della ricerca). Nelle frazioni no: l’animazione spiega e resti fermo. Due scelte diverse apposta, per farvele provare.</li>
+   <li>Nel popup le opzioni sono mescolate e non colorate: il colore arriva solo dopo la scelta.</li>
+   <li>Cerchia non costa gessetti: è uno strumento per ragionare, non per agire.</li>
+   <li>Le frazioni hanno regole scritte a mano per questo esercizio. Le espressioni hanno un piccolo motore che conosce le precedenze, quindi funziona con qualsiasi espressione simile.</li>
+  </ul></div>
+  <div><h3>Spunti di design</h3>
+   <h4>Cosa mi sembra funzionare</h4><ul>
+   <li>Lo strumento è il “perché”: lo studente sceglie il ragionamento prima del numero.</li>
+   <li>L’errore diventa una scena da guardare insieme, non un voto.</li>
+   <li>La sequenza registrata permette di ripercorrere il ragionamento a voce.</li></ul>
+   <h4>Rischi</h4><ul>
+   <li>Su una LIM grande trascinare lontano è scomodo: forse barra anche in basso o di lato.</li>
+   <li>Toccare più elementi in 1,6 s è difficile: forse meglio un tasto “selezione multipla”.</li>
+   <li>Scrivere le opzioni a mano per ogni esercizio non scala: serve un motore per ogni famiglia di esercizi.</li>
+   <li>Le animazioni surreali divertono la prima volta e stancano alla decima: vanno variate.</li></ul>
+   <h4>Domande aperte</h4><ul>
+   <li>Chi tocca la lavagna: il prof, lo studente chiamato alla LIM, o entrambi?</li>
+   <li>Gessetti per esercizio o per lezione? Che succede a zero?</li>
+   <li>L’errore va applicato o solo mostrato?</li>
+   <li>Il prof scrive esercizi nuovi da solo o li prepariamo noi?</li>
+   <li>Strumenti fissi in barra o diversi per ogni esercizio?</li></ul>
+  </div>
+ </div>
+</section>
+<script>
+{
+const $=s=>document.querySelector(s),board=$('#board'),ex=$('#ex'),fx=$('#fx'),pop=$('#pop'),toast=$('#toast');
+const TIME=1600,MAXERR=3,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOOLS={mcm:'mcm',calc:'Calcolatrice',cer:'Cerchia',pot:'Potenza',semp:'Semplifica'};
+const fmt=v=>v<0?'−'+(-v):String(v);
+const T=(id,txt,cls='',at='')=>`<span class="tok ${cls}" data-id="${id}"${at}>${txt}</span>`;
+const FR=(a,b)=>`<span class="fr"><span class="nu">${a}</span><span class="de">${b}</span></span>`;
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=a=>a.reduce((x,y)=>x*y/gcd(x,y));
+
+/* ---------- Caso 1: frazioni (regole scritte a mano) ---------- */
+const FRA={
+ goal:'Obiettivo: sommare 2/3 + 3/4',
+ init:()=>({step:0,b1:null,b2:null}),
+ render(s){
+  const B=(b,d)=>FR(T(b,s[b]??'?',s[b]==null?'box':''),T(d,'12'));
+  if(s.step===0)return`<div class="line">${FR(T('n1','2'),T('d1','3'))}${T('pl','+','op')}${FR(T('n2','3'),T('d2','4'))}<span class="eq">=</span></div>`;
+  if(s.step===1)return`<div class="from">da 2/3 + 3/4, con denominatore comune 12</div><div class="line">${B('b1','d1')}${T('pl','+','op')}${B('b2','d2')}<span class="eq">=</span></div>`;
+  if(s.step===2)return`<div class="from">2/3 + 3/4 = 8/12 + 9/12</div><div class="line"><span class="eq">=</span>${FR(T('n','17'),T('d','12'))}</div>`;
+  return`<div class="from">2/3 + 3/4 = 17/12</div><div class="line"><span class="eq">=</span>${T('w','1')}${FR(T('n','5'),T('d','12'))}</div>`;
+ },
+ compat(t,s){
+  if(s.step===0&&t==='mcm')return['d1','d2'];
+  if(s.step===1&&t==='calc'){const e=['b1','b2'].filter(b=>s[b]==null);return e.length?e:['pl']}
+  if(s.step===2&&t==='semp')return['n','d'];
+  return[];
+ },
+ done:s=>s.step>=2?{ok:true,t:'Fatto: 2/3 + 3/4 = 17/12'+(s.step===3?' = 1 e 5/12':'')}:null,
+ handle(t,ids,s){
+  const has=x=>ids.includes(x),only=a=>ids.every(i=>a.includes(i)),S1={step:1,b1:null,b2:null};
+  if(s.step===0){
+   if(t==='mcm'){
+    if(ids.length===2&&only(['d1','d2']))return{q:'mcm tra i denominatori 3 e 4',o:[
+     {t:'mcm(3, 4) = 12: diventa il denominatore comune',k:'ok',w:'Multipli di 3: 3, 6, 9, 12. Multipli di 4: 4, 8, 12. Il primo in comune è 12.',n:S1,a:'mcm'},
+     {t:'mcm(3, 4) = 3 + 4 = 7',k:'bad',w:'L’mcm non è una somma: 7 non è multiplo né di 3 né di 4.'}]};
+    if(only(['d1','d2'])){const a=has('d1')?3:4,b=7-a;return{q:`mcm con il solo ${a}`,o:[
+     {t:`Prendo anche il ${b}: mcm(3, 4) = 12`,k:'ok',w:'L’mcm si cerca tra almeno due numeri: qui sono i due denominatori.',n:S1,a:'mcm'},
+     {t:`mcm(${a}) = ${a}, basta così`,k:'bad',w:'Con un numero solo non trovi niente in comune: i denominatori restano diversi.'}]}}
+    const v={n1:2,d1:3,n2:3,d2:4,pl:null},all=ids.map(i=>v[i]).filter(x=>x);
+    return{q:'mcm anche sui numeratori?',o:[
+     {t:`mcm(${all.join(', ')}) = ${lcm(all)}`,k:'bad',w:'Il denominatore comune si cerca sotto la linea di frazione: i numeratori qui non c’entrano.'},
+     {t:'Riprovo solo con i denominatori',k:'hint',w:'Sotto la linea ci sono 3 e 4.'}]};
+   }
+   if(t==='calc'&&has('pl'))return{q:'Sommo subito?',o:[
+    {t:'Sommo sopra e sotto: 5/7',k:'bad',w:'Errore classico. Con questa regola 1/2 + 1/2 farebbe 2/4, cioè ancora 1/2. Prima i pezzi devono avere la stessa misura.'},
+    {t:'Prima serve lo stesso denominatore',k:'hint',w:'Prova lo strumento mcm sui due denominatori.'}]};
+   if(t==='semp')return{q:'Semplificare?',o:[{t:'2/3 e 3/4 sono già ridotte',k:'hint',w:'Numeratore e denominatore non hanno divisori in comune: qui non c’è niente da semplificare.'}]};
+   if(t==='cer'&&has('pl'))return{q:'Che operazione è?',o:[{t:'Una somma di frazioni con denominatori diversi',k:'hint',w:'Per sommare servono pezzi della stessa misura: cerca un denominatore comune.'}]};
+  }
+  if(s.step===1){
+   const row=(b,old,num)=>[{t:`12 : ${old} · ${num} = ${12/old*num}`,k:'ok',w:`Divido 12 in ${old} parti e ne prendo ${num}: ${num}/${old} = ${12/old*num}/12.`,n:{...s,[b]:12/old*num},a:'pop'},
+    {t:`12 · ${num} = ${12*num}`,k:'bad',w:`${12*num}/12 vale ${12*num/12}, non ${num}/${old}: manca la divisione per ${old}.`}];
+   if(t==='calc'){
+    const e=ids.filter(i=>(i==='b1'||i==='b2')&&s[i]==null);
+    if(e.length===2)return{q:'Completo entrambi i numeratori?',o:[
+     {t:'12 : 3 · 2 = 8 e 12 : 4 · 3 = 9',k:'ok',w:'Ogni frazione diventa in dodicesimi senza cambiare valore.',n:{...s,b1:8,b2:9},a:'pop'},
+     {t:'12 · 2 = 24 e 12 · 3 = 36',k:'bad',w:'Manca la divisione per il vecchio denominatore: 24/12 vale 2, non 2/3.'}]};
+    if(e.length===1)return{q:'Nuovo numeratore',o:e[0]==='b1'?row('b1',3,2):row('b2',4,3)};
+    if(has('pl')){
+     if(s.b1==null||s.b2==null)return{q:'Sommo adesso?',o:[{t:'Prima completo i numeratori',k:'hint',w:'Al posto del ? manca ancora un numero.'}]};
+     return{q:'Somma con lo stesso denominatore',o:[
+      {t:'8 + 9 = 17, il 12 resta: 17/12',k:'ok',w:'8 dodicesimi più 9 dodicesimi fanno 17 dodicesimi, come 8 mele più 9 mele fanno 17 mele.',n:{step:2},a:'pop'},
+      {t:'(8 + 9) / (12 + 12) = 17/24',k:'bad',w:'I dodicesimi restano dodicesimi: sommando anche i denominatori i pezzi rimpiccioliscono per magia.'}]};
+    }
+   }
+   if(t==='semp'&&s.b1===8&&(has('b1')||has('d1')))return{q:'Semplifico 8/12?',o:[{t:'8/12 = 2/3',k:'hint',w:'È corretto, ma torni al punto di partenza: è un passo indietro.'}]};
+   if(t==='mcm')return{q:'Di nuovo mcm?',o:[{t:'I denominatori sono già uguali',k:'hint',w:'L’mcm ha già fatto il suo lavoro: ora tocca ai numeratori.'}]};
+  }
+  if(s.step===2){
+   if(t==='semp')return{q:'Semplifico 17/12?',o:[
+    {t:'Lo scrivo come numero misto: 1 e 5/12',k:'ok',w:'17 = 12 + 5: un intero e altri 5 dodicesimi.',n:{step:3},a:'pop'},
+    {t:'Divido sopra e sotto per 2: 8,5/6',k:'bad',w:'17 non è divisibile per 2: si semplifica solo con un divisore comune. mcd(17, 12) = 1.'},
+    {t:'Lascio 17/12: è già ridotta',k:'ok',w:'17 è primo e non divide 12: il massimo comun divisore è 1.'}]};
+   if(t==='calc')return{q:'Valore decimale?',o:[{t:'17 : 12 = 1,41666…',k:'hint',w:'Utile per stimare: poco meno di 1 e mezzo.'}]};
+  }
+  return null;
+ }
+};
+
+/* ---------- Caso 2: espressione (motore con le precedenze) ---------- */
+let uid=0;const nid=()=>'e'+(uid++);
+const SRC='10 − ( 7 − 3 · 4 ) ² + 1 · 3';
+const parse=str=>str.split(' ').map(x=>x==='('||x===')'?{t:x}:x==='²'?{t:'pow'}:'+−·'.includes(x)?{t:'op',v:x}:{t:'num',v:+x}).map(o=>({...o,id:nid()}));
+const isN=x=>x&&x.t==='num',isO=(x,v)=>x&&x.t==='op'&&v.includes(x.v);
+const calc=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:a*b;
+const NAME={'+':'addizione','−':'sottrazione','·':'moltiplicazione'};
+const RS={par:'Uno dei due lati è ancora chiuso in una parentesi o sotto una potenza: prima va risolto quello.',pow:'Il numero accanto ha una potenza: la potenza si calcola prima.',mul:'C’è una moltiplicazione attaccata a questo numero: moltiplicazioni prima di somme e sottrazioni.',left:'Somme e sottrazioni vanno da sinistra a destra: quella più a sinistra viene prima.',inner:'Dentro la parentesi c’è ancora da calcolare: la potenza aspetta.'};
+const why=(tk,i)=>{const L=tk[i-1],R=tk[i+1],add=tk[i].v!=='·';
+ if(!isN(L)||!isN(R))return'par';
+ if(tk[i+2]&&tk[i+2].t==='pow')return'pow';
+ if(add&&isO(tk[i+2],'·'))return'mul';
+ if(add&&isO(tk[i-2],'·'))return'mul';
+ if(add&&isO(tk[i-2],'−'))return'left';
+ return null};
+const powOk=(tk,j)=>isN(tk[j-1])||(tk[j-1]&&tk[j-1].t===')'&&isN(tk[j-2])&&tk[j-3]&&tk[j-3].t==='(');
+const powBase=(tk,j)=>isN(tk[j-1])?tk[j-1].v:tk[j-2].v;
+const clean=tk=>{for(let k=0;k<tk.length-2;k++)if(tk[k].t==='('&&isN(tk[k+1])&&tk[k+2].t===')'&&!(tk[k+3]&&tk[k+3].t==='pow')){tk=[...tk.slice(0,k),tk[k+1],...tk.slice(k+3)];k=-1}return tk};
+const applyOp=(tk,i,r)=>clean([...tk.slice(0,i-1),{t:'num',v:r??calc(tk[i-1].v,tk[i].v,tk[i+1].v),id:nid()},...tk.slice(i+2)]);
+const applyPow=(tk,j,v)=>{const s=isN(tk[j-1])?j-1:j-3;return clean([...tk.slice(0,s),{t:'num',v,id:nid()},...tk.slice(j+1)])};
+const solve=tk=>{const ord=[];for(let g=0;g<80&&tk.length>1;g++){
+ let j=tk.findIndex((x,k)=>x.t==='op'&&!why(tk,k));if(j>=0){ord.push(tk[j].id);tk=applyOp(tk,j);continue}
+ j=tk.findIndex((x,k)=>x.t==='pow'&&powOk(tk,k));if(j>=0){ord.push(tk[j].id);const b=powBase(tk,j);tk=applyPow(tk,j,b*b);continue}
+ break}return{ord,val:tk.length===1?tk[0].v:null}};
+const EXP=solve(parse(SRC)).val;
+const side=x=>isN(x)?fmt(x.v):x&&x.t==='pow'?'(…)²':'(…)';
+const desc=(tk,i)=>tk[i].t==='pow'?(powOk(tk,i)?`potenza (${fmt(powBase(tk,i))})²`:'potenza (…)²'):`${NAME[tk[i].v]} ${side(tk[i-1])} ${tk[i].v} ${side(tk[i+1])}`;
+const ESP={
+ goal:'Obiettivo: risolvere rispettando l’ordine delle operazioni',
+ init:()=>({tk:parse(SRC),circ:{},wrong:false}),
+ render(s){
+  const h=s.tk.map(x=>{const c=s.circ[x.id],cc=c!=null?' circ':'',at=c>0?` data-r="${c}"`:'';
+   if(x.t==='num')return T(x.id,fmt(x.v),'num'+cc,at);
+   if(x.t==='op')return T(x.id,x.v,'op'+cc,at);
+   if(x.t==='pow')return`<sup>${T(x.id,'2','pw'+cc,at)}</sup>`;
+   return T(x.id,x.t,'par')}).join('');
+  return`<div class="from">${s.wrong?'In questo percorso c’è un passo sbagliato':'Espressione con le precedenze'}</div><div class="line">${h}</div>`;
+ },
+ compat(t,s){const tk=s.tk;return tk.filter((x,k)=>
+  (t==='calc'&&((x.t==='op'&&!why(tk,k))||(x.t==='pow'&&powOk(tk,k))))||
+  (t==='pot'&&x.t==='pow'&&powOk(tk,k))||
+  (t==='cer'&&(x.t==='op'||x.t==='pow'))).map(x=>x.id)},
+ done(s){if(s.tk.length!==1)return null;const v=s.tk[0].v;
+  return v===EXP?{ok:true,t:`Fatto: il risultato è ${fmt(v)}`}:{ok:false,t:`Viene ${fmt(v)}, ma il risultato giusto è ${fmt(EXP)}: usa Indietro per trovare il passo storto`}},
+ opOpts(s,i){const tk=s.tk,L=tk[i-1],R=tk[i+1],o=tk[i].v,c=why(tk,i);
+  if(c==='par')return[{t:`Calcolo ${side(L)} ${o} ${side(R)} adesso`,k:'bad',w:RS.par},{t:'Prima risolvo dentro la parentesi',k:'hint',w:'La parentesi è un pacco chiuso: si apre e si risolve prima di usarlo.'}];
+  const r=calc(L.v,o,R.v),lab=`${fmt(L.v)} ${o} ${fmt(R.v)} = ${fmt(r)}`,nx=v=>({tk:applyOp(tk,i,v),circ:{},wrong:s.wrong||!!c||v!==r});
+  if(c)return[{t:lab,k:'bad',w:RS[c],n:nx(r)},{t:'Aspetta, prima c’è altro',k:'hint',w:RS[c]}];
+  const out=[{t:lab,k:'ok',w:'Si può: ha i suoi due numeri pronti e niente che venga prima.',n:nx(r),a:'pop'}];
+  if(o==='−'&&r<0)out.push({t:`${fmt(L.v)} − ${fmt(R.v)} = ${fmt(-r)}`,k:'bad',w:`Togliere ${fmt(R.v)} da ${fmt(L.v)} porta sotto lo zero: il risultato è negativo.`,n:nx(-r)});
+  return out},
+ powOpts(s,i){const tk=s.tk;
+  if(!powOk(tk,i))return[{t:'Elevo al quadrato ogni numero nella parentesi',k:'bad',w:'Il quadrato di una differenza non è la differenza dei quadrati: prima si risolve dentro la parentesi.'},{t:'Prima risolvo dentro la parentesi',k:'hint',w:RS.inner}];
+  const b=powBase(tk,i),r=b*b,nx=v=>({tk:applyPow(tk,i,v),circ:{},wrong:s.wrong||v!==r});
+  return[{t:`(${fmt(b)})² = ${r}`,k:'ok',w:`(${fmt(b)}) · (${fmt(b)}) = ${r}.`,n:nx(r),a:'pop'},
+   b<0?{t:`(${fmt(b)})² = ${fmt(-r)}`,k:'bad',w:`Meno per meno fa più: (${fmt(b)}) · (${fmt(b)}) = +${r}.`,n:nx(-r)}
+      :{t:`${b}² = ${2*b}`,k:'bad',w:`Il quadrato non è il doppio: ${b}² = ${b} · ${b}.`,n:nx(2*b)}]},
+ handle(t,ids,s){const tk=s.tk,ix=id=>tk.findIndex(x=>x.id===id);
+  if(t==='mcm'||t==='semp')return{q:'Qui non ci sono frazioni',o:[{t:'Ok, scelgo un altro strumento',k:'hint',w:`${TOOLS[t]} lavora sulle frazioni: in questa espressione non ha appigli.`}]};
+  const tg=ids.map(ix).filter(i=>i>=0&&(tk[i].t==='op'||tk[i].t==='pow'));
+  if(t==='cer'){
+   if(!tg.length)return{q:'Cosa cerchio?',o:[{t:'Ok',k:'hint',w:'Si cerchiano i segni di operazione e le potenze, non i numeri.'}]};
+   const{ord}=solve(tk),rank={};tg.forEach(i=>rank[tk[i].id]=ord.indexOf(tk[i].id)+1);
+   if(tg.length===1){const i=tg[0],c=tk[i].t==='pow'?(powOk(tk,i)?null:'inner'):why(tk,i),n={...s,circ:{...s.circ,[tk[i].id]:0}};
+    return{q:`Hai cerchiato la ${desc(tk,i)}. Si può fare adesso?`,o:[
+     {t:'Sì, si può fare adesso',k:c?'soft':'ok',w:c?'Non ancora. '+RS[c]:'Esatto: ha i suoi numeri pronti e niente che venga prima.',n},
+     {t:'No, prima c’è altro',k:c?'ok':'soft',w:c?'Esatto. '+RS[c]:'In realtà si può già: ha i suoi numeri pronti.',n}]}}
+   const srt=[...tg].sort((a,b)=>rank[tk[a].id]-rank[tk[b].id]),list=srt.map(i=>desc(tk,i)).join(', poi ');
+   return{q:'Quale di queste viene prima?',o:tg.map(i=>({t:desc(tk,i),k:i===srt[0]?'ok':'soft',w:(i===srt[0]?'Giusto. ':'Non proprio. ')+'L’ordine è: '+list+'.',n:{...s,circ:rank}}))};
+  }
+  if(t==='calc'||t==='pot'){
+   const g=t==='pot'?tg.filter(i=>tk[i].t==='pow'):tg;
+   if(!g.length)return{q:'Su cosa lo uso?',o:[{t:'Ok',k:'hint',w:t==='pot'?'La potenza va rilasciata sull’esponente ².':'La calcolatrice va rilasciata su un segno di operazione: lo applica ai suoi due vicini.'}]};
+   const of=i=>tk[i].t==='pow'?this.powOpts(s,i):this.opOpts(s,i);
+   if(g.length===1)return{q:`Calcolo la ${desc(tk,g[0])}`,o:of(g[0])};
+   return{q:'Hai toccato più operazioni: quale applico?',o:g.map(i=>of(i)[0])};
+  }
+  return null}
+};
+
+/* ---------- Motore della lavagna ---------- */
+const CASES={fra:FRA,esp:ESP};
+const S={c:'fra',st:null,hist:[],err:MAXERR,log:[],hints:true,tool:null,sel:[],tm:null,armed:null,opts:null};
+const tokEl=id=>ex.querySelector(`.tok[data-id="${id}"]`);
+const lab=id=>{const e=tokEl(id);return e?e.textContent:'?'};
+const rel=el=>{const b=board.getBoundingClientRect(),r=el.getBoundingClientRect();return{x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height,cx:r.left-b.left+r.width/2,cy:r.top-b.top+r.height/2}};
+function draw(){
+ const C=CASES[S.c];ex.innerHTML=C.render(S.st);
+ const d=C.done(S.st),st=$('#status');st.textContent=d?d.t:C.goal;st.className='status'+(d&&d.ok?' done':'');
+ $('#chalk').innerHTML='Gessetti '+Array.from({length:MAXERR},(_,k)=>`<i class="${k<S.err?'':'used'}"></i>`).join('');
+ $('#undo').disabled=!S.hist.length;
+}
+function drawLog(){
+ const L=S.log,ok=L.filter(e=>e.k==='ok').length,bad=L.filter(e=>e.k==='bad').length;
+ $('#sum').textContent=L.length?`${L.length} azioni: ${ok} sensate, ${bad} errori`:'';
+ $('#log').innerHTML=L.length?L.map(e=>`<li class="${e.k}"><b>${e.tool}${e.tg?' su '+e.tg:''}</b>${e.ch}<em>${e.s}</em></li>`).join(''):'<p class="empty">Ancora nessuna azione. Ogni passo comparirà qui, con un giudizio sul suo senso logico.</p>';
+ const lg=$('.log');lg.scrollTop=lg.scrollHeight;
+}
+function sense(k,w){const p=S.log[S.log.length-1];
+ if(k==='bad')return(p&&p.k==='bad'?'Secondo errore di fila: forse va ripassata la regola. ':'Errore: ')+w;
+ return{ok:'Ha senso.',hint:'Esplorazione: nessun cambiamento.',soft:'Ragionamento da rivedere, senza penalità.',none:'Nessun effetto.'}[k]||''}
+function load(c){S.c=c;S.st=CASES[c].init();S.hist=[];S.err=MAXERR;S.log=[];endSel();closePop();$('#over').hidden=true;toast.hidden=true;
+ document.querySelectorAll('.pages button').forEach(b=>b.setAttribute('aria-current',b.dataset.c===c));draw();drawLog()}
+function markSug(tool){const ids=tool&&S.hints?CASES[S.c].compat(tool,S.st):[];ex.querySelectorAll('.tok').forEach(t=>t.classList.toggle('sug',ids.includes(t.dataset.id)))}
+function rings(){fx.querySelectorAll('.ring').forEach(r=>r.remove());ex.querySelectorAll('.tok.sel').forEach(t=>t.classList.remove('sel'));
+ S.sel.forEach(id=>{const t=tokEl(id);if(!t)return;t.classList.add('sel');const r=rel(t),w=Math.round(r.w+18),h=Math.round(r.h+12),d=document.createElement('div');
+  d.className='ring';d.style.cssText=`left:${r.x-9}px;top:${r.y-6}px;--t:${TIME}ms`;d.innerHTML=`<svg width="${w}" height="${h}"><rect x="2" y="2" width="${w-4}" height="${h-4}" rx="14" pathLength="100"/></svg>`;fx.append(d)})}
+function begin(tool,ids){closePop();S.tool=tool;S.sel=ids;markSug(tool);restart()}
+function restart(){clearTimeout(S.tm);rings();S.tm=setTimeout(fire,TIME)}
+function endSel(){clearTimeout(S.tm);S.tm=null;S.sel=[];S.tool=null;fx.querySelectorAll('.ring').forEach(r=>r.remove());markSug(null);disarm()}
+function fire(){S.tm=null;fx.querySelectorAll('.ring').forEach(r=>r.remove());
+ const r=CASES[S.c].handle(S.tool,S.sel,S.st)||{q:'Nessuna interazione utile',o:[{t:'Ok, provo altro',k:'none',w:`${TOOLS[S.tool]} non ha niente da fare qui, in questo momento.`}]};
+ openPop(r)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function openPop(r){
+ const main=shuffle(r.o.filter(x=>x.k!=='hint')),o=[...main,...r.o.filter(x=>x.k==='hint')];S.opts=o;
+ pop.innerHTML=`<h4></h4><p class="tg"></p>${o.map((x,k)=>`<button class="opt" data-k="${k}"></button>`).join('')}<button class="cx">Annulla</button>`;
+ pop.querySelector('h4').textContent=r.q;pop.querySelector('.tg').textContent=`${TOOLS[S.tool]} su ${S.sel.map(lab).join(', ')}`;
+ pop.querySelectorAll('.opt').forEach(b=>b.textContent=o[+b.dataset.k].t);
+ pop.hidden=false;
+ const t=tokEl(S.sel[0]),b=board.getBoundingClientRect();
+ if(t){const p=rel(t),pw=pop.offsetWidth,ph=pop.offsetHeight;let x=Math.min(Math.max(8,p.cx-pw/2),b.width-pw-8),y=p.y+p.h+16;if(y+ph>b.height-8)y=Math.max(8,p.y-ph-16);pop.style.left=x+'px';pop.style.top=y+'px'}
+ pop.querySelector('.opt').focus({preventScroll:true});
+}
+function closePop(){pop.hidden=true;S.opts=null}
+pop.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b){choose(S.opts[+b.dataset.k]);return}
+ if(e.target.closest('.cx')){S.log.push({tool:TOOLS[S.tool],tg:S.sel.map(lab).join(', '),ch:'Annullato',k:'none',s:'Ci ha ripensato.'});drawLog();closePop();endSel()}});
+function choose(o){
+ const ids=[...S.sel],els=ids.map(tokEl).filter(Boolean),rects=els.map(rel);
+ S.log.push({tool:TOOLS[S.tool],tg:ids.map(lab).join(', '),ch:o.t,k:o.k,s:sense(o.k,o.w)});
+ closePop();endSel();
+ let wait=0;
+ if(o.k==='bad'){S.err=Math.max(0,S.err-1);melt(els,rects);wait=1000}
+ else if(o.a==='mcm'){mcmAnim();wait=1900}
+ else if(o.a==='pop'){burst(rects)}
+ say(o.w,o.k);
+ const fin=()=>{if(o.n)apply(o.n);else draw();drawLog();if(S.err===0&&o.k==='bad')$('#over').hidden=false};
+ RM||!wait?fin():setTimeout(fin,wait);
+ drawLog();
+}
+function apply(n){const was=CASES[S.c].done(S.st);S.hist.push(S.st);S.st=n;draw();const d=CASES[S.c].done(n);if(d&&d.ok&&!was)rain()}
+function say(t,k){toast.textContent=t;toast.className='toast '+k;toast.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>toast.hidden=true,6000)}
+
+/* ---------- Animazioni ---------- */
+const spawn=(cls,txt,x,y,vars)=>{const d=document.createElement('span');d.className=cls;d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';for(const k in vars)d.style.setProperty(k,vars[k]);fx.append(d);setTimeout(()=>d.remove(),2600);return d};
+function burst(rects){if(RM)return;rects.forEach(r=>{for(let k=0;k<10;k++){const a=Math.random()*6.28,d=60+Math.random()*90;spawn('fly','0123456789+=·'[k%13],r.cx-8,r.cy-20,{'--dx':Math.cos(a)*d+'px','--dy':Math.sin(a)*d+'px','--r':(Math.random()*540-270)+'deg'})}})}
+function melt(els,rects){if(RM)return;els.forEach(e=>e.classList.add('melt'));board.classList.remove('shake');void board.offsetWidth;board.classList.add('shake');
+ rects.forEach(r=>{for(let k=0;k<4;k++)spawn('bub',k%2?'?':'!',r.cx-8,r.y,{'--dx':(Math.random()*120-60)+'px','--r':(Math.random()*80-40)+'deg'}).style.animationDelay=k*.12+'s'})}
+function mcmAnim(){if(RM)return;const a=tokEl('d1'),b=tokEl('d2');if(!a||!b)return;const ra=rel(a),rb=rel(b),mid=(ra.cx+rb.cx)/2;
+ [[ra,[3,6,9,12]],[rb,[4,8,12]]].forEach(([r,m])=>m.forEach((v,k)=>{const c=spawn('chip',v,r.cx,r.y,{});
+  setTimeout(()=>{c.style.opacity=1;c.style.transform=`translate(-50%,-50%) translateY(${-(k+1)*44}px)`},80+k*230);
+  if(v===12)setTimeout(()=>{c.classList.add('hit');c.style.transform=`translate(-50%,-50%) translate(${mid-r.cx}px,${-(k+1)*44-20}px) scale(1.3)`},1150);
+  else setTimeout(()=>{c.style.opacity=0},1250)}))}
+function rain(){if(RM)return;const w=board.clientWidth;for(let k=0;k<44;k++)spawn('drop','0123456789+−·=²'[k%15],Math.random()*w,0,{'--d':(1.2+Math.random())+'s','--w':(Math.random()*.8)+'s','--r':(Math.random()*720-360)+'deg','--c':['#ef4a2b','#2d4f88','#d9a400','#1d7a4a'][k%4]})}
+
+/* ---------- Trascinamento e tocchi ---------- */
+const ghost=document.createElement('div');ghost.className='ghost';ghost.hidden=true;document.body.append(ghost);
+let drag=null;
+const tokAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.closest('#ex .tok')};
+function arm(tool){disarm();S.armed=tool;document.querySelector(`.tool[data-t="${tool}"]`).setAttribute('aria-pressed','true');markSug(tool);say(`${TOOLS[tool]} pronto: tocca un elemento dell’esercizio.`,'hint')}
+function disarm(){S.armed=null;document.querySelectorAll('.tool').forEach(b=>b.removeAttribute('aria-pressed'))}
+document.querySelectorAll('.tool').forEach(b=>{
+ b.addEventListener('pointerdown',e=>{e.preventDefault();if(S.tm||S.opts){closePop();endSel()}drag={tool:b.dataset.t,x:e.clientX,y:e.clientY,moved:false,hov:null};try{b.setPointerCapture(e.pointerId)}catch(_){}});
+ b.addEventListener('pointermove',e=>{if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){drag.moved=true;disarm();ghost.textContent=TOOLS[drag.tool];ghost.hidden=false;markSug(drag.tool)}
+  if(!drag.moved)return;ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
+  const t=tokAt(e);if(t!==drag.hov){drag.hov&&drag.hov.classList.remove('hov');t&&t.classList.add('hov');drag.hov=t}});
+ b.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;ghost.hidden=true;d.hov&&d.hov.classList.remove('hov');
+  if(!d.moved){S.armed===d.tool?(disarm(),markSug(null)):arm(d.tool);return}
+  const t=tokAt(e);if(t)begin(d.tool,[t.dataset.id]);else{markSug(null);say('Rilascia lo strumento sopra un elemento dell’esercizio.','hint')}});
+ b.addEventListener('pointercancel',()=>{drag=null;ghost.hidden=true;markSug(null)});
+});
+ex.addEventListener('pointerdown',e=>{const t=e.target.closest('.tok');if(!t)return;const id=t.dataset.id;
+ if(S.armed){const tl=S.armed;disarm();begin(tl,[id]);return}
+ if(S.tm){if(!S.sel.includes(id))S.sel.push(id);else if(S.sel.length>1)S.sel=S.sel.filter(x=>x!==id);restart()}});
+$('#undo').onclick=()=>{if(!S.hist.length)return;closePop();endSel();S.st=S.hist.pop();S.log.push({tool:'Indietro',tg:'',ch:'Torna al passo precedente',k:'hint',s:'Ripensamento: buon segno.'});draw();drawLog()};
+$('#reset').onclick=()=>load(S.c);
+$('#hints').onclick=e=>{S.hints=!S.hints;e.currentTarget.textContent='Suggerimenti: '+(S.hints?'sì':'no');e.currentTarget.setAttribute('aria-pressed',S.hints)};
+document.querySelectorAll('.pages button').forEach(b=>b.onclick=()=>load(b.dataset.c));
+$('#back').onclick=()=>{while(S.hist.length&&S.st.wrong)S.st=S.hist.pop();S.err=MAXERR;$('#over').hidden=true;S.log.push({tool:'Indietro',tg:'',ch:'Torna all’ultimo passo giusto',k:'hint',s:'Gessetti ricaricati.'});draw();drawLog()};
+$('#goon').onclick=()=>{S.err=MAXERR;$('#over').hidden=true;draw()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();endSel()}});
+load('fra');
+}
+</script>
+</body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fondamenta della lavagna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tavola tecnica da cantiere, calma e precisa: nomi, stati, componenti
+IDEA: la tavola anatomica della lavagna, come lo spaccato di un motore con i pezzi numerati
+PICTURE: una lavagna con l'esercizio, la cornice di selezione, le maniglie e il menu; numeri che rimandano al vocabolario
+COLOUR and TYPE: stesso foglio bianco e blu inchiostro del prototipo, rosso per la cornice, giallo per l'accensione; Caveat per l'esercizio, Nunito per il resto
+LAYOUT: tavola grande in alto, vocabolario accanto; sotto stati della cornice, componenti, open source, struttura in parallelo, aperto */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0f141d);--paper:light-dark(#fff,#192131);--ink:light-dark(#14213a,#e8edf6);--mut:light-dark(#5b6880,#9aa7bd);--bar:#1f3a68;--blue:light-dark(#2d4f88,#8fb0ec);--hl:light-dark(#ffe14d,#c9a400);--acc:#ef4a2b;--ok:light-dark(#1d7a4a,#5fd39a);--soft:light-dark(#9a6a00,#f0c04a);--line:light-dark(#dfe4ee,#2c3548)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.top{background:var(--bar);color:#fff;padding:22px max(5vw,16px) 26px}
+.top h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.top p{margin:0;max-width:72ch;opacity:.88}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--mut);max-width:72ch;margin:0 0 22px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.board{position:relative;background:var(--paper) radial-gradient(circle,var(--line) 1.2px,transparent 1.3px) 0 0/26px 26px;border:1px solid var(--line);border-radius:18px;min-height:470px;padding:84px 18px 120px;overflow:hidden}
+.shelf{position:absolute;left:0;right:0;top:0;display:flex;gap:6px;padding:10px 12px;background:var(--bar);flex-wrap:wrap}
+.shelf span{background:#2d4f88;color:#fff;border-radius:10px;padding:6px 12px;font-weight:800;font-size:14px}
+.shelf .lib{margin-left:auto;background:transparent;border:1px solid #ffffff60}
+.ex{font:700 clamp(40px,6vw,76px)/1.2 Caveat,cursive;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.06em;margin-top:40px}
+.p{position:relative;display:inline-block;border-radius:.16em;padding:0 .04em;transition:background .2s,box-shadow .2s}
+.op{color:var(--blue)}
+sup{font-size:.6em;vertical-align:.9em}
+.lit{background:color-mix(in srgb,var(--hl) 45%,transparent)}
+.frame{outline:.05em solid var(--acc);outline-offset:.08em;border-radius:.12em}
+.h{position:absolute;top:50%;width:16px;height:30px;margin-top:-15px;border-radius:8px;background:var(--acc);box-shadow:0 0 0 3px var(--paper)}
+.h.l{left:-.32em}.h.r{right:-.32em}
+.menu{position:absolute;left:50%;top:calc(100% + 18px);transform:translateX(-50%);background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgb(0 0 0/.2);padding:8px;font:700 15px/1.2 Nunito;white-space:nowrap;z-index:2}
+.menu div{padding:9px 12px;border-radius:9px}.menu div+div{border-top:1px solid var(--line)}
+.seq{position:absolute;right:12px;bottom:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
+.seq span{background:var(--bg);border-radius:8px;padding:4px 9px;border-left:4px solid var(--ok);color:var(--ink)}
+.chalk{position:absolute;left:14px;top:66px;align-items:center;display:flex;gap:4px}
+.chalk i{width:8px;height:24px;border-radius:3px;background:var(--mut);display:block}.chalk i.u{opacity:.25}
+.n{position:absolute;z-index:4;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font:800 14px/26px Nunito;text-align:center;pointer-events:none}
+.board [data-k].on{box-shadow:0 0 0 5px var(--hl),0 0 24px var(--hl);border-radius:10px}
+.voc{display:grid;gap:8px}
+.voc button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.voc button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 30%,transparent)}
+.voc b{display:block}.voc small{color:var(--mut);font-size:14px;display:block}
+.voc .k{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:800;font-size:14px;display:grid;place-items:center}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.t-c{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.t-p{background:color-mix(in srgb,var(--soft) 22%,transparent);color:var(--soft)}
+.states{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.st{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+.st .demo{font:700 40px/1.2 Caveat,cursive;text-align:center;height:72px;display:grid;place-items:center;position:relative}
+.st h3{font-size:16px;margin:4px 0 2px}.st p{margin:0;font-size:14px;color:var(--mut)}
+.d-hov{background:color-mix(in srgb,var(--blue) 14%,transparent);border-radius:.15em}
+.d-sel{outline:.05em solid var(--acc);outline-offset:.06em;border-radius:.12em;position:relative}
+.d-dash{outline:.05em dashed var(--acc);outline-offset:.06em;border-radius:.12em}
+.d-sel .h{width:12px;height:24px;margin-top:-12px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:800}
+td:first-child{font-weight:800;white-space:nowrap}
+.src{font-size:13px;color:var(--mut)}
+a{color:var(--blue)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;font:14px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card ul,.card ol{margin:0;padding-left:20px}.card li{margin-bottom:6px}
+@media(max-width:960px){.hero,.two{grid-template-columns:minmax(0,1fr)}.states{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.states{grid-template-columns:minmax(0,1fr)}.menu{font-size:13px}.board{padding-bottom:150px}table{font-size:13px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:800;color:var(--mut);font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="top"><h1>Fondamenta della lavagna: i nomi dei pezzi e i componenti</h1>
+<p>Prima di costruire, diamo un nome a ogni pezzo dell'interfaccia e a ogni componente del programma. Qui c'è solo ciò che ho capito con certezza dalle tue parole. Le mie proposte sono segnate a parte.</p></header>
+
+<section class="band"><div class="in">
+ <h2>L'anatomia della lavagna</h2>
+ <p class="lead">Tocca un nome: sulla lavagna si illumina il suo pezzo. <span class="tag t-c">certo</span> sono parole tue. <span class="tag t-p">proposta</span> sono mie, da confermare.</p>
+ <div class="hero">
+  <div class="board" id="board">
+   <div class="shelf" data-k="mensola"><span>mcm</span><span>Calcola</span><span>Potenza</span><span>Sposta termine</span><span class="n" style="position:static;align-self:center">7</span><span class="lib" data-k="libreria">Libreria ▾</span><span class="n" style="position:static;align-self:center">8</span></div>
+   <div class="chalk" data-k="gessetti"><i></i><i></i><i class="u"></i><span class="n" style="position:static;margin-left:6px">10</span></div>
+   <div class="ex">
+    <span class="p" data-k="elemento">10<span class="n" style="left:-12px;top:-18px">1</span></span>
+    <span class="p op">−</span>
+    <span class="p" data-k="gruppo">(7 − <span class="p frame" data-k="cornice">3<span class="op">·</span>4<span class="h l" data-k="maniglie"></span><span class="h r" data-k="maniglie"><span class="n" style="left:-5px;top:-32px">4</span></span><span class="n" style="left:50%;top:-34px;margin-left:-13px">3</span><span class="menu" data-k="menu"><span class="n" style="right:-12px;top:-12px">5</span><div>Calcola 3 · 4</div><div>Scambia i fattori</div><div>Scomponi 4 = 2 · 2</div></span></span>)<span class="n" style="left:-14px;bottom:-14px">2</span></span><sup class="p lit" data-k="accensione">2<span class="n" style="right:-30px;top:-10px">6</span></sup>
+    <span class="p op">+</span>
+    <span class="p">1<span class="op">·</span>3</span>
+   </div>
+   <div class="seq" data-k="sequenza"><b>Sequenza:</b><span>grab su 3·4</span><span>menu aperto</span><span class="n" style="position:static">9</span></div>
+  </div>
+  <div class="voc" id="voc"></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Come si comporta la cornice</h2>
+ <p class="lead">La cornice passa per cinque stati. Che si possa allargare o restringere col dito è certo. Il resto è la mia proposta di come farlo.</p>
+ <div class="states">
+  <div class="st"><div class="demo"><span>3·4</span></div><h3>1. A riposo <span class="tag t-c">certo</span></h3><p>Nessuna selezione. L'esercizio si legge e basta.</p></div>
+  <div class="st"><div class="demo"><span class="d-hov">3·4</span></div><h3>2. Anteprima <span class="tag t-p">proposta</span></h3><p>Il dito o il puntatore passano sopra: il gruppo sotto il dito si colora appena, prima di toccare.</p></div>
+  <div class="st"><div class="demo"><span class="d-sel">3·4<span class="h l"></span><span class="h r"></span></span></div><h3>3. Selezionata <span class="tag t-c">certo</span></h3><p>Al tocco compare la cornice rossa con due maniglie, e si apre il menu azioni.</p></div>
+  <div class="st"><div class="demo"><span class="d-dash">7 − 3·4</span></div><h3>4. In modifica <span class="tag t-c">certo</span></h3><p>Trascini una maniglia e la cornice si allarga o si stringe. Il menu si chiude finché non lasci.</p></div>
+  <div class="st"><div class="demo"><span class="d-sel">(7 − 3·4)<span class="h l"></span><span class="h r"></span></span></div><h3>5. Scatto <span class="tag t-p">proposta</span></h3><p>Quando lasci, la cornice si aggancia al gruppo sensato più vicino, come la selezione del testo che salta da parola a parola.</p></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>I componenti del programma</h2>
+ <p class="lead">Ogni pezzo dell'interfaccia diventa un componente separato, con un solo compito. Così più agenti possono lavorare insieme senza pestarsi i piedi.</p>
+ <table class="stack"><thead><tr><th>Componente</th><th>Compito</th><th>Pezzi sulla lavagna</th><th>Base da riusare</th></tr></thead><tbody>
+  <tr><td>Modello</td><td>Tiene l'esercizio come un albero: ogni ramo è un gruppo afferrabile</td><td>1, 2</td><td>Compute Engine (formato MathJSON)</td></tr>
+  <tr><td>Vista</td><td>Disegna l'albero, con ogni ramo come un pezzo toccabile</td><td>1, 2</td><td>Nostra, piccola. MathLive per scrivere esercizi nuovi</td></tr>
+  <tr><td>Grab</td><td>Anteprima, cornice, maniglie, scatto</td><td>3, 4</td><td>Nostra: nessuna libreria trovata che lo faccia</td></tr>
+  <tr><td>Concetti</td><td>Un file per concetto: dove si applica, cosa produce, errori tipici</td><td>5, 6, 8</td><td>Compute Engine per i calcoli; mathsteps solo come spunto</td></tr>
+  <tr><td>Menu azioni</td><td>Mostra i concetti applicabili alla selezione</td><td>5</td><td>Nostra</td></tr>
+  <tr><td>Libreria</td><td>Elenco dei concetti per argomento, accende gli elementi</td><td>6, 7, 8</td><td>Nostra, legge la cartella dei concetti</td></tr>
+  <tr><td>Storia</td><td>Sequenza, Indietro, gessetti, giudizio sul passo</td><td>9, 10</td><td>Nostra (già nel prototipo 1)</td></tr>
+  <tr><td>Animazioni</td><td>Effetti per passo giusto, errore, fine</td><td>tutti</td><td>CSS; una libreria solo se serve</td></tr>
+  <tr><td>Esercizi</td><td>Gli esercizi come dati, non come codice</td><td>tutti</td><td>File di testo, uno per esercizio</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Cosa esiste già</h2>
+ <p class="lead">Ho cercato programmi esistenti e open source. Tre si possono riusare, due sono solo da studiare. (A) vuol dire che ho letto la fonte ufficiale, (B) che è da verificare.</p>
+ <table class="stack"><thead><tr><th>Programma</th><th>Cosa fa</th><th>Per noi</th><th>Fonte</th></tr></thead><tbody>
+  <tr><td>Graspable Math</td><td>Algebra che si trascina col dito, gratis sul web. Nato da ricerca universitaria (WPI e Indiana University)</td><td>Il parente più vicino alla nostra idea. Da provare insieme prima di decidere. Non è riusabile come codice</td><td class="src"><a href="https://www.wpi.edu/news/math-motion">WPI</a> (A)</td></tr>
+  <tr><td>MathLive</td><td>Editor di formule per il web, con tastiera virtuale per il tocco. Licenza MIT</td><td>Per far scrivere al prof esercizi nuovi (dopo l'MVP)</td><td class="src"><a href="https://github.com/arnog/mathlive">GitHub</a> (A)</td></tr>
+  <tr><td>Compute Engine</td><td>Calcolo simbolico sul formato MathJSON, stessa famiglia di MathLive</td><td>Il modello ad albero e i calcoli dei concetti</td><td class="src"><a href="https://npmjs.com/package/@cortex-js/compute-engine">npm</a> (B: licenza da verificare)</td></tr>
+  <tr><td>mathsteps</td><td>Risolve passo per passo e dà un nome a ogni passo</td><td>Archiviato ad agosto 2024: solo come elenco di idee per i concetti</td><td class="src"><a href="https://github.com/google/mathsteps">GitHub</a> (A)</td></tr>
+  <tr><td>tldraw</td><td>Lavagna libera per il web</td><td>Scartato: per uso commerciale serve una licenza a pagamento</td><td class="src"><a href="https://tldraw.dev/blog/license-update-for-the-tldraw-sdk">tldraw</a> (A, articolo del 2023)</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Struttura per lavorare in parallelo</h2>
+ <p class="lead">La regola che chiedi: per aggiungere una funzione si aggiunge un file, senza toccare il codice che c'è. Il trucco sono le cartelle "a cassetti". Il nucleo legge da solo tutto quello che ci trova dentro.</p>
+ <div class="two">
+<pre>lavagna/
+  AGENTS.md        regole + blocco Metodo comune
+  STATO.md         dove siamo (max 40 righe)
+  schede/          una scheda per lavoro (skill progetta)
+  sessioni/        note di fine chat
+  nucleo/          modello, vista, grab, storia
+                   (un solo responsabile alla volta)
+  concetti/        UN FILE PER CONCETTO  ← in parallelo
+    mcm.js
+    calcola.js
+    sposta-termine.js
+  esercizi/        UN FILE PER ESERCIZIO ← in parallelo
+    frazioni-01.json
+    equazione-01.json
+  animazioni/      UN FILE PER EFFETTO   ← in parallelo
+  prove/           una prova per ogni concetto</pre>
+  <div class="card"><h3>Il contratto di un concetto</h3>
+   <p style="margin-top:0">Ogni file in <code>concetti/</code> risponde sempre alle stesse quattro domande. Il nucleo fa le domande, il concetto risponde. È come una presa elettrica standard: qualsiasi elettrodomestico con la spina giusta funziona, senza cambiare l'impianto.</p>
+   <ol><li><b>Nome e argomento</b>: come compare nella libreria.</li>
+   <li><b>Dove si applica</b>: dato l'albero, quali gruppi può toccare.</li>
+   <li><b>Cosa produce</b>: dato un gruppo, il nuovo albero.</li>
+   <li><b>Errori tipici</b>: le versioni sbagliate da mostrare, ognuna con la sua spiegazione.</li></ol>
+   <p>Così due agenti possono scrivere <code>mcm.js</code> e <code>sposta-termine.js</code> nello stesso momento, senza toccare gli stessi file.</p></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Ancora da capire</h2>
+ <div class="two">
+  <div class="card"><h3>Da chiarire con te</h3><ul>
+   <li>Con il grab, serve ancora l'anello di attesa di 1–2 secondi, o il menu si apre subito al tocco?</li>
+   <li>Si possono afferrare due gruppi lontani insieme (per esempio due denominatori)? Con quale gesto?</li>
+   <li>La libreria è un pannello laterale, una finestra sopra la lavagna, o altro?</li>
+   <li>Il menu azioni mostra anche le azioni lecite ma sbagliate? (Io direi di sì: altrimenti suggerisce.)</li></ul></div>
+  <div class="card"><h3>Da fare noi, prima di costruire</h3><ul>
+   <li>Provare Graspable Math insieme e decidere cosa prendere e cosa fare diverso.</li>
+   <li>Verificare la licenza di Compute Engine e se il suo albero va bene per il grab.</li>
+   <li>Una repo per il progetto con il Metodo comune, così più agenti possono lavorarci.</li></ul></div>
+ </div>
+</div></section>
+
+<script>
+{
+const V=[
+ ['elemento','Elemento','Il pezzo più piccolo: un numero, un segno, una parentesi, un esponente.','c'],
+ ['gruppo','Gruppo','Più elementi che hanno senso insieme: 3·4, (7 − 3·4), tutto un membro.','c'],
+ ['cornice','Cornice','Il bordo rosso intorno a ciò che hai afferrato col grab.','c'],
+ ['maniglie','Maniglie','Le due prese ai lati della cornice: le trascini per allargare o stringere.','p'],
+ ['menu','Menu azioni','Le scorciatoie lecite sul gruppo afferrato: Calcola, Scomponi…','c'],
+ ['accensione','Accensione','Gli elementi su cui il concetto scelto si può applicare. Niente suggerimenti.','c'],
+ ['mensola','Mensola','La barra in alto con i concetti a portata di mano.','p'],
+ ['libreria','Libreria','Tutti i concetti e le formule, per argomento.','c'],
+ ['sequenza','Sequenza','La fila delle azioni fatte, con il giudizio su ognuna.','c'],
+ ['gessetti','Gessetti','Gli errori ancora a disposizione.','p']];
+const voc=document.getElementById('voc'),board=document.getElementById('board');
+voc.innerHTML=V.map(([k,n,d,t],i)=>`<button data-k="${k}" aria-pressed="false"><span class="k">${i+1}</span><span><b>${n}<span class="tag ${t==='c'?'t-c':'t-p'}">${t==='c'?'certo':'proposta'}</span></b><small>${d}</small></span></button>`).join('');
+voc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
+ voc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+ board.querySelectorAll('[data-k]').forEach(x=>x.classList.remove('on'));
+ if(on){b.setAttribute('aria-pressed','true');board.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x=>x.classList.add('on'))}});
+}
+</script>
+</body></html>
