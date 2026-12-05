@@ -1,0 +1,11 @@
+# Repo predisposta per il lavoro in due
+- **Piattaforma:** claude-cloud · claude-fable-5-2 · modalità B
+- **Persona:** Neo
+- **Obiettivo:** «predisponi la repo per lavoro a sincorno tra me e tommaso prendendo spunto da repository memory che indica il metodo»
+- **Decisioni di Matteo:** nessuna
+- **Risultato:** COLLABORARE.md, AGENTS.md (sezione «Lavoro in due»), docs/decisioni.md, idee/README.md, .github/pull_request_template.md, README.md, STATO.md
+- **Quota:** non misurabile: claude-cloud · revisore: non letta: cloud
+- **Costo:** non misurabile: claude-cloud
+- **Letti:** AGENTS.md — servito; STATO.md — servito; memory/PROTOCOLLO.md — servito; memory/strumenti/controlla.py — servito
+- **Deviazioni:** nessuna
+- **Aperto:** accesso di Tommaso alla repo → invito di Neo da GitHub; ambiti di decisione (Neo interfaccia, Tommaso matematica) → conferma di Neo

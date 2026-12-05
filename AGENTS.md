@@ -35,7 +35,21 @@ Lingua: italiano, dando del tu a Matteo. Livello di rischio: R1 (prototipi, ness
 - `concetti/`, `esercizi/`, `animazioni/`, `prove/`: più agenti insieme, purché ognuno tocchi solo i propri file.
 - Ogni lavoro parte da una scheda (skill `progetta` di memory) con i file che toccherà.
 
+## Lavoro in due: Neo e Tommaso
+Lavorano in momenti diversi, ognuno con il proprio agente. Guida per loro: `COLLABORARE.md`.
+- All'avvio chiedi chi è la persona (Neo o Tommaso) se non lo dice, e guarda le PR aperte: non toccare i loro file.
+- Ramo: `<neo|tommaso>/<argomento>`. Mai push diretto su `main`: si entra con una PR (modello in `.github/`).
+- `STATO.md` e la nota di sessione stanno nel ramo della PR. Se `STATO.md` va in conflitto, vince `main`:
+  riparti da quello e riscrivi le tue righe.
+- Nota di sessione: aggiungi la riga `- **Persona:** Neo | Tommaso`. Il campo «Decisioni di Matteo» resta con
+  quel nome (lo vuole il controllo) ma riporta le parole di chi ha deciso, con il nome davanti.
+- Idee e dubbi: un file nuovo in `idee/`. Decisioni: una riga in fondo a `docs/decisioni.md`, con data e nome.
+- Ambiti: prodotto e interfaccia → Neo; matematica e didattica → Tommaso. Fuori dal proprio ambito si propone
+  in `idee/`, non si decide. Una decisione scritta si riapre solo con un fatto nuovo.
+- L'agente di Tommaso può non avere accesso alla repo `memory` (è personale di Matteo): in quel caso vale il
+  punto 5 del blocco «Metodo comune» qui sopra, e non è un errore.
+
 ## Confini
-- Sempre: ramo dedicato, prove del proprio file, nota di fine chat in `sessioni/`.
-- Chiedi: nuove librerie esterne, cambi al contratto dei concetti, push su `main`.
-- Mai: cancellare file di altri, dati personali di studenti, chiavi nel codice.
+- Sempre: ramo dedicato e PR, prove del proprio file, nota di fine chat in `sessioni/`.
+- Chiedi: nuove librerie esterne, cambi al contratto dei concetti, unione di una PR in `main`.
+- Mai: push diretto su `main`, cancellare file di altri, dati personali di studenti, chiavi nel codice.
