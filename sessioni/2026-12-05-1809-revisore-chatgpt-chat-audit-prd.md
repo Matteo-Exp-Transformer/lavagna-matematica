@@ -1,0 +1,11 @@
+# Audit Graspable Math e PRD da confutare
+- **Piattaforma:** chatgpt-chat · GPT-6.2 · modalità C
+- **Persona:** Neo
+- **Obiettivo:** «consolida questo audit nella repo lavagna matematica mia, e citalo in repo memory»; «scrivi poi una bozza da confutare e validare di prd adeguato»; «o aggiorna prd gia presente se c'è».
+- **Decisioni di Matteo:** Neo: consolidare integralmente il report e preparare o aggiornare una bozza PRD da validare; nessuna nuova decisione di prodotto.
+- **Risultato:** audit in docs/audit/graspable-math-2026-12-05.md (3bb4a4554551227a44837c75d32614c41ac5129a); docs/PRD.md (c359611a9d5870cbd956b42e0749430ca5265507); STATO.md (d780c5d33ae9140957185171000c8bff7c7e1446). Controllo a mano. Baseline 4dea0935259322abd67f8607b49a16db69fae2f5; matteo e tommaso identici a main all'avvio, nessuna PR aperta restituita. Ricerca PRD/PDR/Product Requirements senza risultati e percorsi PRD.md/docs/PRD.md assenti. Solo documenti sul ramo matteo.
+- **Quota:** non misurabile: chatgpt-chat · revisore: non letta: nessun revisore lanciato
+- **Costo:** non misurabile: chatgpt-chat
+- **Letti:** memory/PROTOCOLLO.md, risorse.md, strumenti/VERIFICA.md, AGENTS.md, progetti.md, .claude/skills/progetta/SKILL.md, .claude/skills/karpathy-llm-wiki/SKILL.md, wiki/index.md — serviti; progetto AGENTS.md, STATO.md (tre rami), docs/vocabolario.md, docs/componenti.md, docs/decisioni.md, COLLABORARE.md, README.md, sessioni/2026-12-05-1740-coordinatore-claude-cloud-rami.md — serviti; confronto rami, ricerca PR e commit, report precedente — serviti.
+- **Deviazioni:** nessuna accertata; verifica chiusura precedente parziale (nota nominata in STATO presente; metadati dei giorni dei commit non restituiti dal connettore, D6 ChatGPT). Nessun controllo automatico o CI avviato.
+- **Aperto:** trascrizione commenti vocali → strumento affidabile; verifica delle fonti e funzioni GM → revisione e prove dirette; PRD → revisore indipendente e Neo/Tommaso; contratto concetti → scheda validata; licenza Compute Engine → fonti ufficiali; accesso Tommaso → invito dal titolare.
