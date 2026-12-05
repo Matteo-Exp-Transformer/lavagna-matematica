@@ -1,5 +1,5 @@
 # STATO — lavagna-matematica
-Aggiornato: 2026-12-05 · Nota: sessioni/2026-12-05-1710-coordinatore-claude-cloud-lavoro-in-due.md
+Aggiornato: 2026-12-05 · Nota: sessioni/2026-12-05-1740-coordinatore-claude-cloud-rami.md
 
 ## Dove siamo
 Fondamenta: vocabolario dell'interfaccia, componenti, struttura a cassetti per agenti in parallelo. Nessun codice del nucleo.
@@ -7,7 +7,8 @@ Prototipi visibili: prototipo 1 (frazioni ed espressione) e tavola delle fondame
 
 ## Fatto in questa chat
 - Repo predisposta per il lavoro in due: `COLLABORARE.md`, sezione «Lavoro in due» in `AGENTS.md`, `docs/decisioni.md` (14 decisioni), `idee/`, modello di PR.
-- Da ora `main` si aggiorna solo con PR.
+- Rami creati: `main` (codice e comunicazione), `matteo`, `tommaso`. `main` si aggiorna con PR dai rami personali.
+- Neo e Tommaso alla pari su tutto, interfaccia compresa.
 
 ## Prossimo passo
 Scheda del contratto dei concetti (skill progetta); finito quando la scheda passa `controlla_scheda.py`.
@@ -24,7 +25,6 @@ Scheda del contratto dei concetti (skill progetta); finito quando la scheda pass
 - Tommaso non ha ancora accesso alla repo → Neo lo invita da GitHub (Settings → Collaborators).
 - Licenza di Compute Engine → verifica sulla repo ufficiale.
 - Provare Graspable Math insieme → serve una sessione con Matteo e Tommaso.
-- Repo non ancora in `progetti.md` di memory → OK di Matteo al push su memory.
 
 ## Da leggere per ripartire
 AGENTS.md, questo file, COLLABORARE.md, docs/decisioni.md, docs/vocabolario.md.

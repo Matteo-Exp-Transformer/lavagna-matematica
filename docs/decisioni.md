@@ -1,7 +1,7 @@
 # Decisioni
 
 Si aggiunge solo in fondo, una riga per decisione. Non si cancella: una decisione superata si marca «superata da <data>».
-Ambiti: prodotto e interfaccia → Neo; matematica e didattica → Tommaso.
+Neo e Tommaso hanno gli stessi diritti, interfaccia compresa; Tommaso è il riferimento per la matematica.
 
 | Data | Chi | Decisione |
 |---|---|---|
@@ -19,3 +19,5 @@ Ambiti: prodotto e interfaccia → Neo; matematica e didattica → Tommaso.
 | 2026-12-05 | Neo | Bottoni rapidi tondi semitrasparenti: Indietro di 1, Blocca selezione, Salta l'attesa |
 | 2026-12-05 | Neo | Scatto al gruppo sensato: sì per ora, domanda aperta per quando si migliorerà l'interfaccia |
 | 2026-12-05 | Neo | 6 errori per esercizio; finiti, compare lo svolgimento giusto e l'esercizio riparte |
+| 2026-12-05 | Neo | Neo e Tommaso decidono alla pari, anche sull'interfaccia; Tommaso conosce la matematica e le formule |
+| 2026-12-05 | Neo | Rami: `main` (codice e comunicazione), `matteo` e `tommaso` (lavoro personale) |

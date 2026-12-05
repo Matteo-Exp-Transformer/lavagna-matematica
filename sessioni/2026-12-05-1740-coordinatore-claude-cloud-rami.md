@@ -1,0 +1,11 @@
+# Rami matteo, tommaso, main e ruoli alla pari
+- **Piattaforma:** claude-cloud · claude-sonnet-5-5 · modalità B
+- **Persona:** Neo
+- **Obiettivo:** «anche tommaso lavora a ui siamo uguali … crea branch matteo e tommaso e main come branch di codice e comunicazione»
+- **Decisioni di Matteo:** «siamo uguali lui sicuramente conosce la matematica e le formule»; rami matteo, tommaso e main
+- **Risultato:** AGENTS.md, COLLABORARE.md, docs/decisioni.md, STATO.md; rami matteo e tommaso creati da main
+- **Quota:** non misurabile: claude-cloud · revisore: non letta: cloud
+- **Costo:** non misurabile: claude-cloud
+- **Letti:** AGENTS.md — servito; COLLABORARE.md — servito; STATO.md — servito
+- **Deviazioni:** nessuna
+- **Aperto:** accesso di Tommaso alla repo → invito di Neo da GitHub
