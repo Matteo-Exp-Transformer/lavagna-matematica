@@ -12,6 +12,8 @@
    e una nota nuova `sessioni/AAAA-MM-GG-HHMM-<ruolo>-<piattaforma>.md` con le righe Piattaforma, Obiettivo,
    Decisioni di Matteo, Risultato, Quota, Costo («non misurabile» se cloud o chat), Letti, Deviazioni (D6: memory
    non leggibile), Aperto.
+6. Sul PC, prima di scrivere qualsiasi file: `python <cartella memory>/strumenti/turno.py entra --ruolo <ruolo> --id "<identificativo o tema>"`
+   (`PROTOCOLLO.md` §1.8). Se risponde `OCCUPATO` non scrivere niente e dillo a Matteo: una cartella, una sola chat che scrive.
 <!-- metodo-comune: fine -->
 
 # lavagna-matematica — regole di questa repo
