@@ -93,7 +93,8 @@ pre{background:var(--paper);border:1px solid var(--line);border-radius:14px;padd
 .pre{fill:none;stroke:var(--ink);stroke-opacity:.38;stroke-width:1.5;stroke-dasharray:6 5}
 .sel{fill:none;stroke:var(--ink);stroke-width:2.5}
 .lock{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:2;stroke-dasharray:2 4}
-.hint{fill:none;stroke:var(--ink);stroke-opacity:.28;stroke-width:1.5;stroke-dasharray:2 5}
+.hint{fill:color-mix(in srgb,var(--hl) 12%,transparent);stroke:var(--hl);stroke-opacity:.8;stroke-width:1.5;filter:drop-shadow(0 0 6px var(--hl));animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{fill-opacity:.25;stroke-opacity:.35}}
 .grip{fill:none;stroke:transparent;stroke-width:22;pointer-events:stroke;cursor:ew-resize}
 .knob{fill:var(--paper);stroke:var(--ink);stroke-width:2}
 .wait{stroke:var(--ink);stroke-opacity:.5;stroke-width:2;stroke-linecap:round}
@@ -124,7 +125,7 @@ pre{background:var(--paper);border:1px solid var(--line);border-radius:14px;padd
 
 <section class="band"><div class="in">
  <h2>Prova la selezione</h2>
- <p class="lead">Muoviti piano sull'equazione: la linea tratteggiata cambia tra 1, 2 o 3 pezzi a seconda di dove sei. Tocca per selezionare. Nei 3 secondi di attesa puoi toccare altri pezzi dello stesso tipo, per esempio un altro denominatore. Il menu delle azioni è solo una vetrina: le azioni non sono ancora costruite.</p>
+ <p class="lead">Muoviti piano sull'equazione: la linea tratteggiata cambia tra 1, 2 o 3 pezzi a seconda di dove sei. Tocca per selezionare. Nei 3 secondi di attesa puoi toccare altri pezzi dello stesso tipo, quelli che pulsano, per esempio un altro denominatore. Il menu delle azioni è solo una vetrina: le azioni non sono ancora costruite.</p>
  <div class="demo">
   <div class="lav">
    <div class="tbar"><span>mcm</span><span>Calcola</span><span>Sposta termine</span><span>Semplifica</span><span class="lib">Libreria ▾</span></div>
@@ -151,7 +152,7 @@ pre{background:var(--paper);border:1px solid var(--line);border-radius:14px;padd
    <div class="panel"><h3>Le linee</h3><div class="legend">
     <div><svg viewBox="0 0 64 30"><rect class="pre" x="3" y="4" width="58" height="22" rx="6"/></svg><span><b>Preselezione</b>: tratteggio leggero, segue il dito</span></div>
     <div><svg viewBox="0 0 64 30"><rect class="sel" x="3" y="4" width="58" height="22" rx="6"/><circle class="knob" cx="3" cy="15" r="4"/><circle class="knob" cx="61" cy="15" r="4"/></svg><span><b>Selezione</b>: linea piena, nera o bianca, con maniglie piccole</span></div>
-    <div><svg viewBox="0 0 64 30"><rect class="hint" x="3" y="4" width="58" height="22" rx="6"/></svg><span><b>Compatibili</b>: puntini, durante l'attesa</span></div>
+    <div><svg viewBox="0 0 64 30"><rect class="hint" x="3" y="4" width="58" height="22" rx="6"/></svg><span><b>Compatibili</b>: bagliore che pulsa piano, durante l'attesa</span></div>
     <div><svg viewBox="0 0 64 30"><rect class="lock" x="3" y="4" width="58" height="22" rx="6"/></svg><span><b>Bloccata</b>: resta lì mentre ne fai un'altra</span></div>
    </div></div>
    <div class="panel"><h3>Sequenza</h3><ol id="log"></ol></div>
@@ -168,16 +169,16 @@ pre{background:var(--paper);border:1px solid var(--line);border-radius:14px;padd
   <tr><td>Preselezione</td><td>Tratteggio leggero e trasparente intorno a ciò che è sotto il dito; scorrendo di poco passa da 1 a 2 a 3 pezzi</td><td><span class="tag t-c">certo</span></td></tr>
   <tr><td>Selezione</td><td>Al tocco: linea piena un po' più spessa, nera (o bianca sul fondo scuro), mai rossa</td><td><span class="tag t-c">certo</span></td></tr>
   <tr><td>Maniglie</td><td>Piccole, ai lati. Si allarga anche trascinando la linea stessa: l'area di presa è più larga della linea</td><td><span class="tag t-c">certo</span></td></tr>
-  <tr><td>Scatto</td><td>Allargando, la selezione si aggancia al gruppo sensato più vicino</td><td><span class="tag t-p">proposta</span></td></tr>
+  <tr><td>Scatto</td><td>Allargando, la selezione si aggancia al gruppo sensato più vicino. Domanda aperta: da riprendere se la selezione si rivela scomoda</td><td><span class="tag t-c">certo per ora</span></td></tr>
   <tr><td>Attesa</td><td>Circa 3 secondi dopo il tocco, per non mettere fretta; una linea sottile si riempie sotto la selezione</td><td><span class="tag t-c">certo</span></td></tr>
-  <tr><td>Aggiunta</td><td>Durante l'attesa tocchi altri pezzi compatibili e si aggiungono; un pezzo che non interagisce (parentesi con denominatore) viene ignorato</td><td><span class="tag t-c">certo</span></td></tr>
-  <tr><td>Bottoni rapidi</td><td>Piccoli tondi semitrasparenti, solo icona, accanto alla selezione: Indietro di 1, Blocca selezione, Salta l'attesa. Altri si aggiungeranno</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Aggiunta</td><td>Durante l'attesa i pezzi compatibili pulsano con un leggero bagliore; toccandoli si aggiungono; un pezzo che non interagisce (parentesi con denominatore) viene ignorato</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Bottoni rapidi</td><td>Piccoli tondi semitrasparenti, solo icona, accanto alla selezione: Indietro di 1, Blocca selezione, Salta l'attesa. Per ora bastano questi</td><td><span class="tag t-c">certo</span></td></tr>
   <tr><td>Menu azioni</td><td>Si apre a fine attesa; mostra tutte le azioni lecite, anche quelle che portano a un errore</td><td><span class="tag t-c">certo</span></td></tr>
   <tr><td>Barra strumenti</td><td>In alto: concetti a portata di mano e il bottone Libreria</td><td><span class="tag t-c">certo</span></td></tr>
   <tr><td>Libreria</td><td>Tutti i concetti per argomento; scegliendone uno si accendono i pezzi su cui si applica</td><td><span class="tag t-c">certo</span></td></tr>
   <tr><td>Errore</td><td>Si esegue, si vede la conseguenza, poi si segna come errato e si rifà la scelta</td><td><span class="tag t-c">certo</span></td></tr>
   <tr><td>Sequenza</td><td>La fila di tutte le azioni, con un giudizio su ognuna</td><td><span class="tag t-c">certo</span></td></tr>
-  <tr><td>Gessetti</td><td>Quanti errori restano</td><td><span class="tag t-p">proposta</span></td></tr>
+  <tr><td>Gessetti</td><td>6 errori per esercizio. Finiti: compare lo svolgimento giusto completo, poi l'esercizio riparte da capo per riprovare</td><td><span class="tag t-c">certo</span></td></tr>
  </tbody></table>
 </div></section>
 
@@ -242,9 +243,7 @@ pre{background:var(--paper);border:1px solid var(--line);border-radius:14px;padd
  <h2>Ancora da capire</h2>
  <div class="two">
   <div class="card"><h3>Da chiarire con te</h3><ul>
-   <li>Lo scatto: allargando, la selezione si aggancia al gruppo sensato più vicino. Ti va bene, o vuoi poter selezionare anche pezzi "senza senso"?</li>
-   <li>Quanti errori a disposizione, e cosa succede quando finiscono (i gessetti).</li>
-   <li>Quali altri bottoni rapidi ti vengono in mente: li aggiungiamo uno alla volta.</li></ul></div>
+   <li>Niente di bloccante. Resta aperta, per quando cercheremo di migliorare l'interfaccia, la domanda sullo scatto: agganciarsi sempre a un gruppo sensato o permettere selezioni libere.</li></ul></div>
   <div class="card"><h3>Da fare noi, prima di costruire</h3><ul>
    <li>Provare Graspable Math insieme e decidere cosa prendere e cosa fare diverso.</li>
    <li>Verificare la licenza di Compute Engine e se il suo albero va bene per la preselezione.</li>
