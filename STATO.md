@@ -1,22 +1,23 @@
 # STATO — lavagna-matematica
-Aggiornato: 2026-12-04 · Nota: sessioni/2026-12-04-2210-coordinatore-claude-cloud-fondamenta.md
+Aggiornato: 2026-12-05 · Nota: sessioni/2026-12-05-1650-coordinatore-claude-cloud-selezione.md
 
 ## Dove siamo
 Fondamenta: vocabolario dell'interfaccia, componenti, struttura a cassetti per agenti in parallelo. Nessun codice del nucleo.
 Prototipi visibili: prototipo 1 (frazioni ed espressione) e tavola delle fondamenta, in `prototipi/`.
 
 ## Fatto in questa chat
-- Repo preparata con Metodo comune, `docs/vocabolario.md`, `docs/componenti.md`, cartelle vuote con README.
-- Ricerca software esistente con fonti (in `docs/componenti.md`).
+- Demo della selezione leggera in `prototipi/fondamenta.html` (preselezione tratteggiata, attesa 3 s, aggiunta, maniglie, bottoni rapidi), provata in browser.
+- `docs/vocabolario.md` riscritto con le risposte di Matteo: 13 voci certe, 2 proposte.
 
 ## Prossimo passo
-Chiudere con Matteo le 4 domande «Da chiarire» di `docs/vocabolario.md`; finito quando ogni voce è «certo» o scartata.
+Chiudere le 3 voci «Da chiarire» di `docs/vocabolario.md`, poi scheda del contratto dei concetti; finito quando la scheda passa `controlla_scheda.py`.
 
 ## Decisioni prese
 - Alla lavagna toccano prof e studente. MVP su equazioni e frazioni.
 - Errore: si esegue, si mostra la conseguenza, poi si segna come errata e si rifà la scelta.
 - La libreria accende ciò su cui un concetto si può applicare, senza suggerire.
 - Struttura «si aggiunge, non si cancella»: un file per concetto, esercizio, animazione.
+- Selezione: tratteggio leggero, linea piena nera/bianca, attesa ~3 s con «Salta», aggiunta di pezzi compatibili, menu con anche le azioni sbagliate, barra in alto con Libreria.
 
 ## Aperto
 - Licenza di Compute Engine → verifica sulla repo ufficiale.

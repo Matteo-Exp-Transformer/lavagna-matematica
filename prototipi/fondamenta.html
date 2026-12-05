@@ -75,55 +75,125 @@ pre{background:var(--paper);border:1px solid var(--line);border-radius:14px;padd
 @media(max-width:600px){.states{grid-template-columns:minmax(0,1fr)}.menu{font-size:13px}.board{padding-bottom:150px}table{font-size:13px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:800;color:var(--mut);font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* demo selezione leggera */
+.demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.lav{background:var(--paper) radial-gradient(circle,var(--line) 1.2px,transparent 1.3px) 0 0/26px 26px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--bar)}
+.tbar span{background:#2d4f88;color:#fff;border-radius:10px;padding:6px 12px;font-weight:800;font-size:14px}
+.tbar .lib{margin-left:auto;background:transparent;border:1px solid #ffffff60}
+.stage{position:relative;min-height:480px;display:grid;place-items:center;padding:70px 16px 190px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:default}
+.eqn{display:flex;align-items:center;gap:.28em;font:700 clamp(44px,7vw,84px)/1.1 Caveat,cursive}
+.sl{display:inline-flex;align-items:center;justify-content:center;padding:0 .08em}
+.sl.frac{flex-direction:column;padding:0 .12em}
+.sl.frac .el{padding:0 .1em}
+.sl.frac .bar{display:block;align-self:stretch;height:.22em;position:relative}
+.sl.frac .bar::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:.05em solid currentColor}
+.sl.op{color:var(--blue)}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pre{fill:none;stroke:var(--ink);stroke-opacity:.38;stroke-width:1.5;stroke-dasharray:6 5}
+.sel{fill:none;stroke:var(--ink);stroke-width:2.5}
+.lock{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:2;stroke-dasharray:2 4}
+.hint{fill:none;stroke:var(--ink);stroke-opacity:.28;stroke-width:1.5;stroke-dasharray:2 5}
+.grip{fill:none;stroke:transparent;stroke-width:22;pointer-events:stroke;cursor:ew-resize}
+.knob{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.wait{stroke:var(--ink);stroke-opacity:.5;stroke-width:2;stroke-linecap:round}
+.bub{position:absolute;display:flex;gap:6px;z-index:3}
+.bub button{width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:color-mix(in srgb,var(--paper) 70%,transparent);backdrop-filter:blur(4px);display:grid;place-items:center;cursor:pointer;padding:0}
+.bub button svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bub button[aria-pressed=true]{background:var(--ink)}.bub button[aria-pressed=true] svg{stroke:var(--paper)}
+.amenu{position:absolute;z-index:4;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgb(0 0 0/.18);padding:6px;min-width:220px}
+.amenu b{display:block;font-size:13px;color:var(--mut);padding:6px 10px 2px}
+.amenu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:9px;font-weight:700;cursor:pointer;min-height:44px}
+.amenu button:hover{background:var(--bg)}
+.tip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:14px;color:var(--mut);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 12px;white-space:nowrap;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
+.side{display:grid;gap:12px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.panel h3{margin:0 0 6px;font-size:16px}
+.panel ol{margin:0;padding-left:20px;font-size:14px;max-height:220px;overflow:auto}.panel li{margin-bottom:4px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:700}
+.legend{display:grid;gap:10px;font-size:14px}
+.legend div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
+.legend svg{width:64px;height:30px}
+@media(max-width:960px){.demo{grid-template-columns:minmax(0,1fr)}}
+.wait{stroke-dasharray:100;stroke-dashoffset:100;animation:fillw 3s linear forwards}@keyframes fillw{to{stroke-dashoffset:0}}
+.stage.shake{animation:sh .35s}@keyframes sh{30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}
+
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
-<header class="top"><h1>Fondamenta della lavagna: i nomi dei pezzi e i componenti</h1>
-<p>Prima di costruire, diamo un nome a ogni pezzo dell'interfaccia e a ogni componente del programma. Qui c'è solo ciò che ho capito con certezza dalle tue parole. Le mie proposte sono segnate a parte.</p></header>
+<header class="top"><h1>Fondamenta della lavagna: la selezione e la mappa dei pezzi</h1>
+<p>Versione 2, con le tue risposte del 5 dicembre. La selezione ora è leggera: linee tratteggiate per la preselezione, linea piena per la selezione, piccoli bottoni rapidi accanto. Provala qui sotto col mouse o col dito.</p></header>
 
 <section class="band"><div class="in">
- <h2>L'anatomia della lavagna</h2>
- <p class="lead">Tocca un nome: sulla lavagna si illumina il suo pezzo. <span class="tag t-c">certo</span> sono parole tue. <span class="tag t-p">proposta</span> sono mie, da confermare.</p>
- <div class="hero">
-  <div class="board" id="board">
-   <div class="shelf" data-k="mensola"><span>mcm</span><span>Calcola</span><span>Potenza</span><span>Sposta termine</span><span class="n" style="position:static;align-self:center">7</span><span class="lib" data-k="libreria">Libreria ▾</span><span class="n" style="position:static;align-self:center">8</span></div>
-   <div class="chalk" data-k="gessetti"><i></i><i></i><i class="u"></i><span class="n" style="position:static;margin-left:6px">10</span></div>
-   <div class="ex">
-    <span class="p" data-k="elemento">10<span class="n" style="left:-12px;top:-18px">1</span></span>
-    <span class="p op">−</span>
-    <span class="p" data-k="gruppo">(7 − <span class="p frame" data-k="cornice">3<span class="op">·</span>4<span class="h l" data-k="maniglie"></span><span class="h r" data-k="maniglie"><span class="n" style="left:-5px;top:-32px">4</span></span><span class="n" style="left:50%;top:-34px;margin-left:-13px">3</span><span class="menu" data-k="menu"><span class="n" style="right:-12px;top:-12px">5</span><div>Calcola 3 · 4</div><div>Scambia i fattori</div><div>Scomponi 4 = 2 · 2</div></span></span>)<span class="n" style="left:-14px;bottom:-14px">2</span></span><sup class="p lit" data-k="accensione">2<span class="n" style="right:-30px;top:-10px">6</span></sup>
-    <span class="p op">+</span>
-    <span class="p">1<span class="op">·</span>3</span>
+ <h2>Prova la selezione</h2>
+ <p class="lead">Muoviti piano sull'equazione: la linea tratteggiata cambia tra 1, 2 o 3 pezzi a seconda di dove sei. Tocca per selezionare. Nei 3 secondi di attesa puoi toccare altri pezzi dello stesso tipo, per esempio un altro denominatore. Il menu delle azioni è solo una vetrina: le azioni non sono ancora costruite.</p>
+ <div class="demo">
+  <div class="lav">
+   <div class="tbar"><span>mcm</span><span>Calcola</span><span>Sposta termine</span><span>Semplifica</span><span class="lib">Libreria ▾</span></div>
+   <div class="stage" id="stage">
+    <div class="eqn" id="eqn">
+     <span class="sl frac" data-s="f1"><span class="el" data-e="n1">x</span><span class="bar" data-e="b1"></span><span class="el" data-e="d1">2</span></span>
+     <span class="sl op" data-s="p">+</span>
+     <span class="sl frac" data-s="f2"><span class="el" data-e="n2">1</span><span class="bar" data-e="b2"></span><span class="el" data-e="d2">3</span></span>
+     <span class="sl op" data-s="eq">=</span>
+     <span class="sl frac" data-s="f3"><span class="el" data-e="n3">5</span><span class="bar" data-e="b3"></span><span class="el" data-e="d3">6</span></span>
+    </div>
+    <svg id="ov" aria-hidden="true"></svg>
+    <div class="bub" id="bub" hidden>
+     <button id="bUndo" title="Indietro di 1" aria-label="Indietro di 1"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+     <button id="bLock" title="Blocca selezione" aria-label="Blocca selezione" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+     <button id="bSkip" title="Salta l'attesa" aria-label="Salta l'attesa"><svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7"/><path d="m13 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="amenu" id="amenu" hidden></div>
+    <div class="tip" id="tip">Passa sopra l'equazione</div>
    </div>
-   <div class="seq" data-k="sequenza"><b>Sequenza:</b><span>grab su 3·4</span><span>menu aperto</span><span class="n" style="position:static">9</span></div>
   </div>
-  <div class="voc" id="voc"></div>
+  <div class="side">
+   <div class="panel"><h3>Cosa vedi adesso</h3><dl class="kv"><dt>Stato</dt><dd id="kState">a riposo</dd><dt>Preselezione</dt><dd id="kPre">nessuna</dd><dt>Selezione</dt><dd id="kSel">nessuna</dd></dl></div>
+   <div class="panel"><h3>Le linee</h3><div class="legend">
+    <div><svg viewBox="0 0 64 30"><rect class="pre" x="3" y="4" width="58" height="22" rx="6"/></svg><span><b>Preselezione</b>: tratteggio leggero, segue il dito</span></div>
+    <div><svg viewBox="0 0 64 30"><rect class="sel" x="3" y="4" width="58" height="22" rx="6"/><circle class="knob" cx="3" cy="15" r="4"/><circle class="knob" cx="61" cy="15" r="4"/></svg><span><b>Selezione</b>: linea piena, nera o bianca, con maniglie piccole</span></div>
+    <div><svg viewBox="0 0 64 30"><rect class="hint" x="3" y="4" width="58" height="22" rx="6"/></svg><span><b>Compatibili</b>: puntini, durante l'attesa</span></div>
+    <div><svg viewBox="0 0 64 30"><rect class="lock" x="3" y="4" width="58" height="22" rx="6"/></svg><span><b>Bloccata</b>: resta lì mentre ne fai un'altra</span></div>
+   </div></div>
+   <div class="panel"><h3>Sequenza</h3><ol id="log"></ol></div>
+  </div>
  </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
- <h2>Come si comporta la cornice</h2>
- <p class="lead">La cornice passa per cinque stati. Che si possa allargare o restringere col dito è certo. Il resto è la mia proposta di come farlo.</p>
- <div class="states">
-  <div class="st"><div class="demo"><span>3·4</span></div><h3>1. A riposo <span class="tag t-c">certo</span></h3><p>Nessuna selezione. L'esercizio si legge e basta.</p></div>
-  <div class="st"><div class="demo"><span class="d-hov">3·4</span></div><h3>2. Anteprima <span class="tag t-p">proposta</span></h3><p>Il dito o il puntatore passano sopra: il gruppo sotto il dito si colora appena, prima di toccare.</p></div>
-  <div class="st"><div class="demo"><span class="d-sel">3·4<span class="h l"></span><span class="h r"></span></span></div><h3>3. Selezionata <span class="tag t-c">certo</span></h3><p>Al tocco compare la cornice rossa con due maniglie, e si apre il menu azioni.</p></div>
-  <div class="st"><div class="demo"><span class="d-dash">7 − 3·4</span></div><h3>4. In modifica <span class="tag t-c">certo</span></h3><p>Trascini una maniglia e la cornice si allarga o si stringe. Il menu si chiude finché non lasci.</p></div>
-  <div class="st"><div class="demo"><span class="d-sel">(7 − 3·4)<span class="h l"></span><span class="h r"></span></span></div><h3>5. Scatto <span class="tag t-p">proposta</span></h3><p>Quando lasci, la cornice si aggancia al gruppo sensato più vicino, come la selezione del testo che salta da parola a parola.</p></div>
- </div>
+ <h2>La mappa di partenza</h2>
+ <p class="lead">Ogni pezzo con il suo nome. «Certo» vuol dire deciso da te; «proposta» vuol dire mia, ancora da confermare.</p>
+ <table class="stack"><thead><tr><th>Nome</th><th>Cos'è e come si comporta</th><th>Stato</th></tr></thead><tbody>
+  <tr><td>Elemento</td><td>Il pezzo più piccolo: numero, lettera, segno, linea di frazione, parentesi, esponente</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Gruppo</td><td>Pezzi che hanno senso insieme: segno con termine, frazione, operazione, membro</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Preselezione</td><td>Tratteggio leggero e trasparente intorno a ciò che è sotto il dito; scorrendo di poco passa da 1 a 2 a 3 pezzi</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Selezione</td><td>Al tocco: linea piena un po' più spessa, nera (o bianca sul fondo scuro), mai rossa</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Maniglie</td><td>Piccole, ai lati. Si allarga anche trascinando la linea stessa: l'area di presa è più larga della linea</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Scatto</td><td>Allargando, la selezione si aggancia al gruppo sensato più vicino</td><td><span class="tag t-p">proposta</span></td></tr>
+  <tr><td>Attesa</td><td>Circa 3 secondi dopo il tocco, per non mettere fretta; una linea sottile si riempie sotto la selezione</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Aggiunta</td><td>Durante l'attesa tocchi altri pezzi compatibili e si aggiungono; un pezzo che non interagisce (parentesi con denominatore) viene ignorato</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Bottoni rapidi</td><td>Piccoli tondi semitrasparenti, solo icona, accanto alla selezione: Indietro di 1, Blocca selezione, Salta l'attesa. Altri si aggiungeranno</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Menu azioni</td><td>Si apre a fine attesa; mostra tutte le azioni lecite, anche quelle che portano a un errore</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Barra strumenti</td><td>In alto: concetti a portata di mano e il bottone Libreria</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Libreria</td><td>Tutti i concetti per argomento; scegliendone uno si accendono i pezzi su cui si applica</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Errore</td><td>Si esegue, si vede la conseguenza, poi si segna come errato e si rifà la scelta</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Sequenza</td><td>La fila di tutte le azioni, con un giudizio su ognuna</td><td><span class="tag t-c">certo</span></td></tr>
+  <tr><td>Gessetti</td><td>Quanti errori restano</td><td><span class="tag t-p">proposta</span></td></tr>
+ </tbody></table>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
  <h2>I componenti del programma</h2>
  <p class="lead">Ogni pezzo dell'interfaccia diventa un componente separato, con un solo compito. Così più agenti possono lavorare insieme senza pestarsi i piedi.</p>
- <table class="stack"><thead><tr><th>Componente</th><th>Compito</th><th>Pezzi sulla lavagna</th><th>Base da riusare</th></tr></thead><tbody>
-  <tr><td>Modello</td><td>Tiene l'esercizio come un albero: ogni ramo è un gruppo afferrabile</td><td>1, 2</td><td>Compute Engine (formato MathJSON)</td></tr>
-  <tr><td>Vista</td><td>Disegna l'albero, con ogni ramo come un pezzo toccabile</td><td>1, 2</td><td>Nostra, piccola. MathLive per scrivere esercizi nuovi</td></tr>
-  <tr><td>Grab</td><td>Anteprima, cornice, maniglie, scatto</td><td>3, 4</td><td>Nostra: nessuna libreria trovata che lo faccia</td></tr>
-  <tr><td>Concetti</td><td>Un file per concetto: dove si applica, cosa produce, errori tipici</td><td>5, 6, 8</td><td>Compute Engine per i calcoli; mathsteps solo come spunto</td></tr>
-  <tr><td>Menu azioni</td><td>Mostra i concetti applicabili alla selezione</td><td>5</td><td>Nostra</td></tr>
-  <tr><td>Libreria</td><td>Elenco dei concetti per argomento, accende gli elementi</td><td>6, 7, 8</td><td>Nostra, legge la cartella dei concetti</td></tr>
-  <tr><td>Storia</td><td>Sequenza, Indietro, gessetti, giudizio sul passo</td><td>9, 10</td><td>Nostra (già nel prototipo 1)</td></tr>
-  <tr><td>Animazioni</td><td>Effetti per passo giusto, errore, fine</td><td>tutti</td><td>CSS; una libreria solo se serve</td></tr>
-  <tr><td>Esercizi</td><td>Gli esercizi come dati, non come codice</td><td>tutti</td><td>File di testo, uno per esercizio</td></tr>
+ <table class="stack"><thead><tr><th>Componente</th><th>Compito</th><th>Base da riusare</th></tr></thead><tbody>
+  <tr><td>Modello</td><td>Tiene l'esercizio come un albero: ogni ramo è un gruppo afferrabile</td><td>Compute Engine (formato MathJSON)</td></tr>
+  <tr><td>Vista</td><td>Disegna l'albero, con ogni ramo come un pezzo toccabile</td><td>Nostra, piccola. MathLive per scrivere esercizi nuovi</td></tr>
+  <tr><td>Grab</td><td>Preselezione, selezione, maniglie, attesa, aggiunta, bottoni rapidi</td><td>Nostra: nessuna libreria trovata che lo faccia</td></tr>
+  <tr><td>Concetti</td><td>Un file per concetto: dove si applica, cosa produce, errori tipici</td><td>Compute Engine per i calcoli; mathsteps solo come spunto</td></tr>
+  <tr><td>Menu azioni</td><td>Mostra i concetti applicabili alla selezione</td><td>Nostra</td></tr>
+  <tr><td>Libreria</td><td>Elenco dei concetti per argomento, accende gli elementi</td><td>Nostra, legge la cartella dei concetti</td></tr>
+  <tr><td>Storia</td><td>Sequenza, Indietro, gessetti, giudizio sul passo</td><td>Nostra (già nel prototipo 1)</td></tr>
+  <tr><td>Animazioni</td><td>Effetti per passo giusto, errore, fine</td><td>CSS; una libreria solo se serve</td></tr>
+  <tr><td>Esercizi</td><td>Gli esercizi come dati, non come codice</td><td>File di testo, uno per esercizio</td></tr>
  </tbody></table>
 </div></section>
 
@@ -168,41 +238,116 @@ pre{background:var(--paper);border:1px solid var(--line);border-radius:14px;padd
    <p>Così due agenti possono scrivere <code>mcm.js</code> e <code>sposta-termine.js</code> nello stesso momento, senza toccare gli stessi file.</p></div>
  </div>
 </div></section>
-
 <section class="band" style="padding-top:0"><div class="in">
  <h2>Ancora da capire</h2>
  <div class="two">
   <div class="card"><h3>Da chiarire con te</h3><ul>
-   <li>Con il grab, serve ancora l'anello di attesa di 1–2 secondi, o il menu si apre subito al tocco?</li>
-   <li>Si possono afferrare due gruppi lontani insieme (per esempio due denominatori)? Con quale gesto?</li>
-   <li>La libreria è un pannello laterale, una finestra sopra la lavagna, o altro?</li>
-   <li>Il menu azioni mostra anche le azioni lecite ma sbagliate? (Io direi di sì: altrimenti suggerisce.)</li></ul></div>
+   <li>Lo scatto: allargando, la selezione si aggancia al gruppo sensato più vicino. Ti va bene, o vuoi poter selezionare anche pezzi "senza senso"?</li>
+   <li>Quanti errori a disposizione, e cosa succede quando finiscono (i gessetti).</li>
+   <li>Quali altri bottoni rapidi ti vengono in mente: li aggiungiamo uno alla volta.</li></ul></div>
   <div class="card"><h3>Da fare noi, prima di costruire</h3><ul>
    <li>Provare Graspable Math insieme e decidere cosa prendere e cosa fare diverso.</li>
-   <li>Verificare la licenza di Compute Engine e se il suo albero va bene per il grab.</li>
-   <li>Una repo per il progetto con il Metodo comune, così più agenti possono lavorarci.</li></ul></div>
+   <li>Verificare la licenza di Compute Engine e se il suo albero va bene per la preselezione.</li>
+   <li>Fissare il contratto dei concetti in una scheda, prima del primo codice del nucleo.</li></ul></div>
  </div>
 </div></section>
 
 <script>
 {
-const V=[
- ['elemento','Elemento','Il pezzo più piccolo: un numero, un segno, una parentesi, un esponente.','c'],
- ['gruppo','Gruppo','Più elementi che hanno senso insieme: 3·4, (7 − 3·4), tutto un membro.','c'],
- ['cornice','Cornice','Il bordo rosso intorno a ciò che hai afferrato col grab.','c'],
- ['maniglie','Maniglie','Le due prese ai lati della cornice: le trascini per allargare o stringere.','p'],
- ['menu','Menu azioni','Le scorciatoie lecite sul gruppo afferrato: Calcola, Scomponi…','c'],
- ['accensione','Accensione','Gli elementi su cui il concetto scelto si può applicare. Niente suggerimenti.','c'],
- ['mensola','Mensola','La barra in alto con i concetti a portata di mano.','p'],
- ['libreria','Libreria','Tutti i concetti e le formule, per argomento.','c'],
- ['sequenza','Sequenza','La fila delle azioni fatte, con il giudizio su ognuna.','c'],
- ['gessetti','Gessetti','Gli errori ancora a disposizione.','p']];
-const voc=document.getElementById('voc'),board=document.getElementById('board');
-voc.innerHTML=V.map(([k,n,d,t],i)=>`<button data-k="${k}" aria-pressed="false"><span class="k">${i+1}</span><span><b>${n}<span class="tag ${t==='c'?'t-c':'t-p'}">${t==='c'?'certo':'proposta'}</span></b><small>${d}</small></span></button>`).join('');
-voc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
- voc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
- board.querySelectorAll('[data-k]').forEach(x=>x.classList.remove('on'));
- if(on){b.setAttribute('aria-pressed','true');board.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x=>x.classList.add('on'))}});
+const $=s=>document.querySelector(s),stage=$('#stage'),ov=$('#ov'),bub=$('#bub'),amenu=$('#amenu'),tip=$('#tip'),logEl=$('#log');
+const NS='http://www.w3.org/2000/svg',WAIT=3000;
+const SL=['f1','p','f2','eq','f3'],TXT={f1:'x/2',p:'+',f2:'1/3',eq:'=',f3:'5/6'};
+const MULTI=['num','den','frazione','termine'];
+const ACT={
+ den:n=>n>1?['mcm dei denominatori','Moltiplica tutta l’equazione per l’mcm','Somma i denominatori']:['Scomponi in fattori primi','mcm (tocca anche un altro denominatore)'],
+ num:n=>['Scomponi in fattori primi','Semplifica con il denominatore'],
+ frazione:n=>n>1?['Porta allo stesso denominatore','Somma le frazioni','Moltiplica in croce']:['Semplifica','Trasforma in numero decimale','Scomponi numeratore e denominatore'],
+ termine:n=>['Sposta all’altro membro cambiando segno','Sposta all’altro membro senza cambiare segno','Cambia segno'],
+ operazione:n=>['Calcola la somma (con l’mcm)','Somma sopra e sotto'],
+ membro:n=>['Moltiplica entrambi i membri per…','Dividi entrambi i membri per…','Scambia i membri'],
+ equazione:n=>['Moltiplica tutto per l’mcm','Porta tutto a sinistra']};
+const KN={num:'numeratore',den:'denominatore',frazione:'frazione',termine:'segno e termine',operazione:'operazione',membro:'membro',equazione:'equazione'};
+const S={mode:'idle',pre:null,sel:[],locked:[],hist:[],tm:0,drag:null};
+const key=g=>g?g.kind+':'+g.ids.join(','):'';
+const node=k=>k[0]==='e'?document.querySelector(`[data-e="${k.slice(2)}"]`):document.querySelector(`[data-s="${k.slice(2)}"]`);
+function fromSpan(i,j,kind){const ids=SL.slice(i,j+1).map(s=>'s:'+s),lab=SL.slice(i,j+1).map(s=>TXT[s]).join(' ');
+ if(kind)return{ids,kind,label:lab};
+ if(i===0&&j===4)return{ids,kind:'equazione',label:lab};
+ if(i===j)return{ids,kind:'frazione',label:lab};
+ if(i===1&&j===2)return{ids,kind:'termine',label:lab};
+ return{ids,kind:'membro',label:lab}}
+function norm(i,j,side){if(i>j)[i,j]=[j,i];
+ if(i<=3&&j>=3&&!(i===0&&j===4)){if(j===3)j=2;else if(i===3)i=4;else if(side==='r')j=2;else i=4}
+ if(SL[j]==='p')j=2;if(i>j)i=j;return[i,j]}
+function groupAt(x,y){const t=document.elementFromPoint(x,y),n=t&&t.closest('[data-e],[data-s]');if(!n||!stage.contains(n))return null;
+ if(n.dataset.e){const e=n.dataset.e,sl=n.closest('.sl'),idx=SL.indexOf(sl.dataset.s);
+  if(e[0]==='b')return fromSpan(idx,idx);
+  const r=sl.getBoundingClientRect(),rel=(x-r.left)/r.width;
+  if(rel<.22&&SL[idx-1]==='p')return fromSpan(idx-1,idx);
+  return{ids:['e:'+e],kind:e[0]==='n'?'num':'den',label:n.textContent}}
+ const s=n.dataset.s,idx=SL.indexOf(s);
+ if(n.classList.contains('frac')&&SL[idx-1]==='p'){const r=n.getBoundingClientRect();if((x-r.left)/r.width<.22)return fromSpan(idx-1,idx)}
+ if(s==='p')return{...fromSpan(0,2,'operazione')};
+ if(s==='eq'){const r=n.getBoundingClientRect();return x<r.left+r.width/2?fromSpan(0,2,'membro'):{...fromSpan(4,4,'membro'),label:'5/6'}}
+ return fromSpan(idx,idx)}
+function box(g){const b=stage.getBoundingClientRect();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ g.ids.forEach(k=>{const r=node(k).getBoundingClientRect();x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});
+ const p=6;return{x:x0-b.left-p,y:y0-b.top-p,w:x1-x0+2*p,h:y1-y0+2*p}}
+function unionBox(gs){const bs=gs.map(box);const x=Math.min(...bs.map(b=>b.x)),y=Math.min(...bs.map(b=>b.y));return{x,y,w:Math.max(...bs.map(b=>b.x+b.w))-x,h:Math.max(...bs.map(b=>b.y+b.h))-y}}
+function rect(g,cls,parent){const b=box(g),r=document.createElementNS(NS,'rect');r.setAttribute('x',b.x);r.setAttribute('y',b.y);r.setAttribute('width',b.w);r.setAttribute('height',b.h);r.setAttribute('rx',10);r.setAttribute('class',cls);parent.append(r);return b}
+const gS=document.createElementNS(NS,'g'),gP=document.createElementNS(NS,'g');ov.append(gS,gP);
+const compat=(a,b)=>a.kind===b.kind&&MULTI.includes(a.kind)&&key(a)!==key(b);
+const ALL=()=>{const out=[];['n1','d1','n2','d2','n3','d3'].forEach(e=>out.push({ids:['e:'+e],kind:e[0]==='n'?'num':'den',label:node('e:'+e).textContent}));[0,2,4].forEach(i=>out.push(fromSpan(i,i)));return out};
+function drawStatic(){gS.innerHTML='';
+ S.locked.forEach(g=>rect(g,'lock',gS));
+ if(S.mode==='wait'&&S.sel.length)ALL().filter(g=>compat(S.sel[0],g)&&!S.sel.some(s=>key(s)===key(g))).forEach(g=>rect(g,'hint',gS));
+ S.sel.forEach(g=>{const b=rect(g,'sel',gS);
+  if(S.sel.length===1){const gr=rect(g,'grip',gS);[b.x,b.x+b.w].forEach(cx=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx);c.setAttribute('cy',b.y+b.h/2);c.setAttribute('r',5);c.setAttribute('class','knob');gS.append(c)})}});
+ if(S.mode==='wait'&&S.sel.length){const u=unionBox(S.sel),l=document.createElementNS(NS,'line');l.setAttribute('x1',u.x+8);l.setAttribute('x2',u.x+u.w-8);l.setAttribute('y1',u.y+u.h+8);l.setAttribute('y2',u.y+u.h+8);l.setAttribute('pathLength',100);l.setAttribute('class','wait');gS.append(l)}
+ const anchor=S.sel.length?S.sel:S.locked.slice(-1);bub.hidden=!anchor.length;
+ if(anchor.length){const u=unionBox(anchor),bw=bub.offsetWidth||140;bub.style.left=Math.min(Math.max(6,u.x+u.w-bw),stage.clientWidth-bw-6)+'px';const et=$('#eqn').getBoundingClientRect().top-stage.getBoundingClientRect().top;bub.style.top=Math.max(6,Math.min(u.y,et)-56)+'px'}
+ $('#bSkip').hidden=S.mode!=='wait';$('#bLock').setAttribute('aria-pressed',S.locked.length>0);$('#bUndo').disabled=!S.hist.length;
+ $('#kState').textContent={idle:'a riposo',wait:'attesa: puoi aggiungere pezzi compatibili',menu:'menu aperto'}[S.mode];
+ $('#kSel').textContent=S.sel.length?S.sel.map(g=>`${g.label} (${KN[g.kind]})`).join(' + '):'nessuna';
+}
+function drawPre(){gP.innerHTML='';const g=S.pre;$('#kPre').textContent=g?`${g.label} (${KN[g.kind]}, ${g.ids.length===1&&g.ids[0][0]==='e'?1:g.ids.length} pezz${g.ids.length>1?'i':'o'})`:'nessuna';
+ if(g&&!S.sel.some(s=>key(s)===key(g)))rect(g,'pre',gP)}
+function log(t){const li=document.createElement('li');li.textContent=t;logEl.append(li);logEl.scrollTop=logEl.scrollHeight}
+function snap(){S.hist.push({sel:[...S.sel],locked:[...S.locked]})}
+function startWait(){clearTimeout(S.tm);S.mode='wait';amenu.hidden=true;drawStatic();S.tm=setTimeout(endWait,WAIT);tip.textContent='Attesa: tocca altri pezzi dello stesso tipo, o salta'}
+function endWait(){clearTimeout(S.tm);S.mode='menu';drawStatic();openMenu()}
+function openMenu(){const g=S.sel[0];if(!g)return;const acts=ACT[g.kind](S.sel.length);
+ amenu.innerHTML='<b>Azioni lecite, anche quelle che portano a un errore</b>'+acts.map(a=>`<button></button>`).join('');
+ amenu.querySelectorAll('button').forEach((b,i)=>{b.textContent=acts[i];b.onclick=()=>{log('Azione scelta: '+acts[i]+' (non ancora costruita)');amenu.hidden=true}});
+ amenu.hidden=false;const u=unionBox(S.sel),w=amenu.offsetWidth,h=amenu.offsetHeight;
+ let x=Math.min(Math.max(6,u.x+u.w/2-w/2),stage.clientWidth-w-6),y=Math.min(u.y+u.h+18,stage.clientHeight-h-6);
+ amenu.style.left=x+'px';amenu.style.top=y+'px';tip.textContent='Scegli un’azione, oppure tocca altrove'}
+function clearSel(){clearTimeout(S.tm);S.sel=[];S.mode='idle';amenu.hidden=true;drawStatic();drawPre();tip.textContent='Passa sopra l’equazione'}
+const spanOf=g=>{const ix=g.ids.map(k=>k[0]==='e'?SL.indexOf(node(k).closest('.sl').dataset.s):SL.indexOf(k.slice(2)));return[Math.min(...ix),Math.max(...ix)]};
+function nearest(x){const b=stage.getBoundingClientRect();let best=0,d=1e9;SL.forEach((s,i)=>{const r=node('s:'+s).getBoundingClientRect(),c=r.left+r.width/2-b.left;if(Math.abs(c-x)<d){d=Math.abs(c-x);best=i}});return best}
+stage.addEventListener('pointermove',e=>{
+ if(S.drag){const x=e.clientX-stage.getBoundingClientRect().left;let[i,j]=S.drag.span;const k=nearest(x);if(S.drag.side==='r')j=Math.max(k,i);else i=Math.min(k,j);
+  [i,j]=norm(i,j,S.drag.side);const g=fromSpan(i,j);if(key(g)!==key(S.sel[0])){S.sel=[g];drawStatic()}return}
+ if(e.pointerType==='mouse'||e.buttons===0){const g=groupAt(e.clientX,e.clientY);if(key(g)!==key(S.pre)){S.pre=g;drawPre()}}});
+stage.addEventListener('pointerleave',()=>{S.pre=null;drawPre()});
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('#bub,#amenu'))return;
+ if(e.target.classList&&e.target.classList.contains('grip')){const b=box(S.sel[0]),x=e.clientX-stage.getBoundingClientRect().left;snap();
+  S.drag={side:x<b.x+b.w/2?'l':'r',span:spanOf(S.sel[0])};clearTimeout(S.tm);amenu.hidden=true;stage.setPointerCapture(e.pointerId);tip.textContent='Trascina: la selezione si aggancia al gruppo sensato';return}
+ const g=groupAt(e.clientX,e.clientY);S.pre=g;drawPre();
+ if(!g){if(S.mode!=='wait')clearSel();return}
+ if(S.mode==='wait'){if(S.sel.some(s=>key(s)===key(g)))return;
+  if(compat(S.sel[0],g)){snap();S.sel.push(g);log('Aggiunto: '+g.label);startWait()}
+  else{tip.textContent=`Il ${KN[g.kind]} ${g.label} non interagisce con il ${KN[S.sel[0].kind]} ${S.sel[0].label}: ignorato`;stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake')}
+  return}
+ snap();S.sel=[g];log('Selezionato: '+g.label+' ('+KN[g.kind]+')');startWait()});
+stage.addEventListener('pointerup',()=>{if(S.drag){S.drag=null;log('Allargato a: '+S.sel[0].label);startWait()}});
+$('#bSkip').onclick=()=>{if(S.mode==='wait'){log('Attesa saltata');endWait()}};
+$('#bLock').onclick=()=>{if(!S.sel.length)return;snap();S.locked.push(...S.sel);log('Bloccato: '+S.sel.map(g=>g.label).join(' + '));clearSel()};
+$('#bUndo').onclick=()=>{const h=S.hist.pop();if(!h)return;clearTimeout(S.tm);S.sel=h.sel;S.locked=h.locked;S.mode=S.sel.length?'menu':'idle';log('Indietro di 1');drawStatic();if(S.sel.length)openMenu();else{amenu.hidden=true;tip.textContent='Passa sopra l’equazione'}};
+addEventListener('resize',()=>{drawStatic();drawPre();if(!amenu.hidden)openMenu()});
+document.fonts&&document.fonts.ready.then(()=>drawStatic());
+drawStatic();
 }
 </script>
+
 </body></html>
