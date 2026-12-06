@@ -14,6 +14,10 @@
    non leggibile), Aperto.
 6. Sul PC, prima di scrivere qualsiasi file: `python <cartella memory>/strumenti/turno.py entra --ruolo <ruolo> --id "<identificativo o tema>"`
    (`PROTOCOLLO.md` §1.8). Se risponde `OCCUPATO` non scrivere niente e dillo a Matteo: una cartella, una sola chat che scrive.
+7. Chi decide (`PROTOCOLLO.md` §7; Matteo, 06/12/2026). Unioni, CI, chiusura di PR e rami, migrazioni e operazioni in
+   produzione le decide la chat: controlli verdi, revisione indipendente, procedura della repo. Non si chiede l'OK di
+   Matteo e non lo si aspetta. A Matteo: prodotto, spese, account e segreti, contatti esterni (chiesti prima del tratto,
+   scritti nel «Mandato» di `ROADMAP.md`) e la prova manuale di ogni pacchetto finito: il gate, file `gate/<N>-<nome>.md`.
 <!-- metodo-comune: fine -->
 
 # lavagna-matematica — regole di questa repo
