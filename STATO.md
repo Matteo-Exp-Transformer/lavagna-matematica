@@ -1,33 +1,32 @@
 # STATO — lavagna-matematica
-Aggiornato: 2026-12-05 · Nota: sessioni/2026-12-05-1740-coordinatore-claude-cloud-rami.md
+Aggiornato: 2026-12-05 · Nota: sessioni/2026-12-05-1809-revisore-chatgpt-chat-audit-prd.md
 
 ## Dove siamo
-Fondamenta: vocabolario dell'interfaccia, componenti, struttura a cassetti per agenti in parallelo. Nessun codice del nucleo.
-Prototipi visibili: prototipo 1 (frazioni ed espressione) e tavola delle fondamenta, in `prototipi/`.
+Fondamenta definite: vocabolario, componenti, struttura a cassetti; nessun codice del nucleo alla baseline.
+Prototipi in `prototipi/`. Ramo matteo: audit GM e PRD 0.1 in bozza, da condividere con PR, non approvati.
 
 ## Fatto in questa chat
-- Repo predisposta per il lavoro in due: `COLLABORARE.md`, sezione «Lavoro in due» in `AGENTS.md`, `docs/decisioni.md` (14 decisioni), `idee/`, modello di PR.
-- Rami creati: `main` (codice e comunicazione), `matteo`, `tommaso`. `main` si aggiorna con PR dai rami personali.
-- Neo e Tommaso alla pari su tutto, interfaccia compresa.
+- Audit Graspable Math in `docs/audit/graspable-math-2026-12-05.md` (3bb4a455): 27 sezioni, evidenze, formule, fonti, limiti.
+- `docs/PRD.md` (c359611a): distingue decisioni da proposte, MVP, prove, premortem, cancelli; nessun PRD precedente trovato.
+- Nessun codice, nuova libreria o decisione canonica modificati.
 
 ## Prossimo passo
-Scheda del contratto dei concetti (skill progetta); finito quando la scheda passa `controlla_scheda.py`.
+Confutare e validare il PRD con revisione indipendente, Neo e Tommaso; finito quando i rilievi hanno esito motivato, i requisiti MVP sono verificabili e le approvazioni sono registrate. Poi scheda contratto concetti con skill progetta.
 
 ## Decisioni prese
-- Alla lavagna toccano prof e studente. MVP su equazioni e frazioni.
-- Errore: si esegue, si mostra la conseguenza, poi si segna come errata e si rifà la scelta.
-- La libreria accende ciò su cui un concetto si può applicare, senza suggerire.
-- Struttura «si aggiunge, non si cancella»: un file per concetto, esercizio, animazione.
-- Errori: 6 per esercizio; finiti, si mostra lo svolgimento giusto e l'esercizio riparte.
-- Selezione: tratteggio leggero, linea piena nera/bianca, attesa ~3 s con «Salta», aggiunta di pezzi compatibili, menu con anche le azioni sbagliate, barra in alto con Libreria.
+- Restano quelle di docs/decisioni.md: LIM, docente e studente, nessun voto, MVP equazioni/frazioni.
+- Errore visibile e segnato, nuova scelta; 6 Gessetti; Libreria senza suggerire la risposta.
+- Selezione, Attesa, Aggiunta e Menu azioni come da vocabolario; cassetti e un solo writer del nucleo.
+- PRD è proposta, non sostituisce le decisioni. Rami personali, nessun merge senza OK.
 
 ## Aperto
-- Tommaso non ha ancora accesso alla repo → Neo lo invita da GitHub (Settings → Collaborators).
-- Licenza di Compute Engine → verifica sulla repo ufficiale.
-- Provare Graspable Math insieme → serve una sessione con Matteo e Tommaso.
+- Revisione matematica e UX del PRD → Tommaso e Neo, revisore indipendente.
+- Contratto concetti e licenza Compute Engine → scheda e fonti ufficiali.
+- Accesso Tommaso → invito dal titolare.
+- Test diretti GM, commenti audio non trascritti, fonti e casi limite → prova comune e trascrizione affidabile.
 
 ## Da leggere per ripartire
-AGENTS.md, questo file, COLLABORARE.md, docs/decisioni.md, docs/vocabolario.md.
+AGENTS.md, STATO.md, docs/PRD.md, docs/audit/graspable-math-2026-12-05.md, docs/decisioni.md, docs/vocabolario.md, docs/componenti.md.
 
 ## Come verificare
-`python3 <memory>/strumenti/controlla.py .` deve uscire senza errori.
+Confrontare D del PRD con fonti canoniche; verificare audit e PR. In locale: `python <memory>/strumenti/controlla.py .`; scheda successiva: `controlla_scheda.py`. Non eseguiti in chat.
