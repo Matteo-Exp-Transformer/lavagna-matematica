@@ -58,6 +58,7 @@ Neo è Matteo: il suo ramo si chiama `matteo`.
   matematica e le formule. Una decisione scritta si riapre solo con un fatto nuovo.
 - L'agente di Tommaso può non avere accesso alla repo `memory` (è personale di Matteo): in quel caso vale il
   punto 5 del blocco «Metodo comune» qui sopra, e non è un errore.
+- Unione di una PR in `main`: la decidono insieme Neo (Matteo) e Tommaso; la chat non unisce da sola. È territorio condiviso con Tommaso e resta valida anche con `PROTOCOLLO.md` §7 (Matteo, 06/12/2026).
 
 ## Confini
 - Sempre: lavorare sul proprio ramo e portare in `main` con una PR, prove del proprio file, nota di fine chat in `sessioni/`.
